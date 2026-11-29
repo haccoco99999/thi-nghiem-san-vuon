@@ -1,0 +1,60 @@
+/* Development only: the storyboard page (served by the dev-only Vite plugin in vite.config.ts). */
+.sb { padding: 1rem; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #22303c; background: #f7ead9; }
+.sb .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.sb figure { margin: 0; background: #fff6e4; border: 1px solid #d9c6a8; padding: 0.5rem; }
+.sb figure.wide { grid-column: span 3; }
+.sb figure img { width: 100%; height: auto; display: block; }
+.sb figcaption { font-size: 0.875rem; line-height: 1.35; }
+.sb figcaption dl { display: grid; grid-template-columns: 4.5rem 1fr; gap: 0.1rem 0.5rem; margin: 0.4rem 0 0; }
+.sb figcaption dt { font-weight: 700; }
+.sb figcaption dd { margin: 0; }
+.sb .lists { max-width: 75rem; margin-top: 2rem; }
+.sb .lists table { border-collapse: collapse; width: 100%; font-size: 0.875rem; background: #fff6e4; }
+.sb .lists th, .sb .lists td { border: 1px solid #d9c6a8; padding: 0.3rem 0.5rem; text-align: left; vertical-align: top; }
+
+/* interface mock-ups (the planned shared frame), drawn at their real CSS size */
+.sb .mock { position: relative; overflow: hidden; margin: 0 auto 0.5rem; background: linear-gradient(#e8d6b8, #c9b99a); box-shadow: 0 0 0 10px #22303c, 0 6px 24px #0005; border-radius: 6px; font-size: 16px; }
+.sb .mock.phone { border-radius: 28px; }
+.sb .mock .m-still { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.sb .mock.phone .m-still { height: 488px; top: 64px; }
+.sb .mock button { font: inherit; color: inherit; }
+.sb .m-top { position: absolute; left: 0; right: 0; top: 0; height: 56px; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: #fff6e4; box-shadow: 0 2px 0 #e3d2b5; }
+.sb .m-title { flex: 1; margin: 0; font: 700 1.05rem/1.2 Oswald, sans-serif; letter-spacing: 0.02em; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb .m-icon { display: inline-flex; align-items: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 22px; background: #f3e4c8; font-weight: 700; font-size: 0.9rem; }
+.sb .m-icon svg { width: 24px; height: 24px; }
+.sb .m-day { position: absolute; left: 240px; right: 400px; top: 76px; text-align: center; }
+.sb .m-day b { display: inline-block; padding: 6px 22px; background: #fff6e4; border-radius: 4px; font: 700 2rem/1.1 Oswald, sans-serif; letter-spacing: 0.04em; box-shadow: 0 3px 0 #e3d2b5; }
+.sb .m-tray { position: absolute; left: 12px; top: 68px; bottom: 12px; width: 208px; padding: 10px; background: #fff6e4; border-radius: 4px; box-shadow: 0 3px 0 #e3d2b5, 0 8px 18px #0002; overflow: hidden; }
+.sb .m-tray h2, .sb .m-strip h2, .sb .m-panel h2, .sb .m-sheet h2 { margin: 0 0 8px; font: 700 1rem/1.2 Oswald, sans-serif; letter-spacing: 0.04em; }
+.sb .m-tray ul, .sb .m-strip ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.sb .m-card { position: relative; display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 6px 8px; background: #fffbf4; border: 2px solid #e3d2b5; border-radius: 4px; font-size: 0.85rem; line-height: 1.2; }
+.sb .m-card.used { border-color: #3f7d62; }
+.sb .m-ic svg { width: 32px; height: 32px; display: block; }
+.sb .m-tick { position: absolute; right: 4px; top: 2px; color: #fff; background: #3f7d62; border-radius: 50%; width: 20px; height: 20px; font-size: 0.75rem; display: grid; place-items: center; }
+.sb .m-panel { position: absolute; right: 12px; top: 68px; bottom: 12px; width: 368px; padding: 12px 14px; background: #fff6e4; border-radius: 4px; box-shadow: 0 3px 0 #e3d2b5, 0 8px 18px #0002; overflow: hidden; font-size: 0.85rem; line-height: 1.35; }
+.sb .m-steps { list-style: none; margin: 0 0 10px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.sb .m-step { display: grid; justify-items: center; text-align: center; gap: 2px; font-size: 0.7rem; line-height: 1.15; }
+.sb .m-dot { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: #e3d2b5; }
+.sb .m-step.done .m-dot { background: #3f7d62; color: #fff; }
+.sb .m-step.now .m-dot { background: #b84a2c; color: #fff; box-shadow: 0 0 0 3px #fff6e4, 0 0 0 5px #b84a2c; }
+.sb .m-sname { font-weight: 700; }
+.sb .m-state { color: #4d5a64; }
+.sb .m-table { width: 100%; border-collapse: collapse; margin: 0 0 8px; font-size: 0.8rem; }
+.sb .m-table th, .sb .m-table td { border-bottom: 1px solid #e3d2b5; padding: 3px 4px; text-align: left; }
+.sb .m-table td.lack { color: #b84a2c; font-weight: 700; }
+.sb .m-obs h3 { margin: 0 0 4px; font-size: 0.85rem; }
+.sb .m-obs ul { margin: 0 0 6px; padding-left: 1rem; }
+.sb .m-concl { margin: 0 0 8px; padding: 6px 8px; background: #eef3e4; border-left: 4px solid #3f7d62; }
+.sb .m-btn { display: block; width: 100%; min-height: 44px; border: 0; border-radius: 4px; background: #b84a2c; color: #fff !important; font: 700 1rem/1 Oswald, sans-serif !important; letter-spacing: 0.04em; box-shadow: 0 3px 0 #7d3018; }
+.sb .m-compact { position: absolute; left: 0; right: 0; top: 56px; margin: 0; padding: 6px 12px; background: #fff6e4ee; font-size: 0.85rem; font-weight: 700; }
+.sb .mock.phone .m-top { gap: 4px; padding: 0 6px; }
+.sb .m-strip { position: absolute; left: 0; right: 0; top: 552px; height: 128px; padding: 8px 10px; background: #fff6e4; box-shadow: 0 -2px 0 #e3d2b5; }
+.sb .m-strip ul { grid-auto-flow: column; grid-auto-columns: 128px; overflow: hidden; }
+.sb .m-strip .m-card { flex-direction: column; justify-content: center; text-align: center; min-height: 84px; font-size: 0.75rem; }
+.sb .m-sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 164px; padding: 6px 14px 14px; background: #fffbf4; border-radius: 14px 14px 0 0; box-shadow: 0 -6px 18px #0003; }
+.sb .m-handle { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; min-height: 44px; border: 0; background: none; font-size: 0.8rem; color: #4d5a64; }
+.sb .m-handle span { width: 40px; height: 4px; border-radius: 2px; background: #c9b99a; }
+.sb .m-thermo { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0 0 8px; }
+.sb .m-thermo output { font: 700 1.4rem/1 Oswald, sans-serif; min-width: 5ch; text-align: center; }
+.sb .m-round { width: 44px; height: 44px; border-radius: 50%; border: 2px solid #22303c; background: #fff6e4; font-size: 1.4rem !important; }
+.sb .mock.phone .m-sheet h2 { text-align: center; font-size: 0.9rem; margin-bottom: 4px; }

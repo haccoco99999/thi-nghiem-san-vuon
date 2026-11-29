@@ -1,0 +1,428 @@
+HƯỚNG DẪN SỬ DỤNG – PHÒNG THÍ NGHIỆM SÂN VƯỜN
+(Dành cho thầy cô)
+
+Trang web có 8 thí nghiệm sinh học dạng 3D. Mỗi thí nghiệm có một phần hướng dẫn riêng ở dưới. Phần của một thí
+nghiệm được viết khi thí nghiệm đó đã làm xong.
+
+
+CÁCH DÙNG CHUNG
+---------------
+- Mở trang bằng Google Chrome hoặc Microsoft Edge mới nhất, trên máy tính, máy tính bảng hay điện thoại đều được.
+  Sau lần mở đầu tiên, trang dùng được cả khi không có mạng.
+- Trên cùng màn hình thí nghiệm có ba nút: Về trang chủ, Hướng dẫn (các bước của thí nghiệm đang mở) và Bật/Tắt
+  âm thanh. Dòng "Các bước thí nghiệm" cho biết học sinh đang ở bước nào.
+- KHAY DỤNG CỤ chứa các thẻ (chậu cây, dụng cụ). Học sinh đưa thẻ vào cảnh 3D theo một trong ba cách:
+    + Chuột: kéo thẻ rồi thả vào chỗ được tô viền sáng. Cũng có thể bấm vào thẻ, rồi bấm vào chỗ muốn đặt.
+    + Cảm ứng: chạm vào thẻ, rồi chạm vào chỗ muốn đặt (hoặc dùng ngón tay kéo thẻ đến đó).
+    + Bàn phím: phím Tab để đến thẻ, Enter để chọn thẻ, Tab để đến chỗ muốn đặt, Enter để đặt. Phím Esc để bỏ chọn.
+- Bảng thông tin (bên phải màn hình máy tính) ghi việc cần làm, thông báo gần nhất, các nút điều khiển và kết quả.
+  Trên điện thoại cầm dọc, bảng này nằm ở dưới màn hình: chạm "Mở bảng thông tin" (hoặc vuốt lên) để mở, chạm lại
+  (hoặc vuốt xuống) để thu gọn.
+- Nút LÀM LẠI THÍ NGHIỆM (trong bảng thông tin) đưa thí nghiệm về lúc đầu, sau khi hỏi lại cho chắc.
+- Không có điểm số. Học sinh làm sai thì trang nhắc nhẹ nhàng; các em có thể làm lại bao nhiêu lần cũng được.
+- Trang dùng được với bàn phím, trình đọc màn hình và khi phóng to (đến 400 %). Nếu máy bật chế độ giảm chuyển
+  động, cảnh 3D đứng yên hơn: hơi nóng bốc lên trên chậu đứng yên, máy quay đổi cảnh bằng cách mờ dần thay vì lướt.
+
+
+THÍ NGHIỆM 1: CÁC YẾU TỐ CẦN THIẾT CHO SỰ SỐNG VÀ PHÁT TRIỂN CỦA THỰC VẬT
+-------------------------------------------------------------------------
+
+Mục tiêu
+  Học sinh thấy cây cần đủ 5 yếu tố: nước, chất khoáng, không khí, ánh sáng và nhiệt độ thích hợp. Hai chậu đậu xanh
+  giống hệt nhau (15 ngày tuổi, cao 10 cm, 5 lá xanh). Chậu A là chậu đối chứng, luôn có đủ 5 yếu tố. Học sinh thay
+  đổi điều kiện của chậu B, cho 14 ngày trôi qua, rồi so sánh hai chậu.
+
+Cách chơi
+  1. Đặt cây: đưa thẻ "Chậu cây A" và "Chậu cây B" lên BÀN THÍ NGHIỆM. Bấm (hoặc chạm) vào một chậu trên bàn để xem
+     bảng thông tin của chậu: độ tuổi, chiều cao, số lá, giống cây, tình trạng cây.
+  2. Thiết lập điều kiện cho chậu B, theo thứ tự nào cũng được:
+       - Bình tưới nước: tưới nước cho chậu B. Nếu không tưới, cây thiếu nước.
+       - Chậu đất sỏi rửa sạch: thay đất của chậu B bằng sỏi, cây thiếu chất khoáng.
+       - Thùng nhựa đen che sáng: úp kín chậu B, cây thiếu ánh sáng.
+       - Thùng trong suốt có viền được dán kín: úp kín chậu B, cây thiếu không khí.
+       - Nút − và + trong BẢNG ĐIỀU KHIỂN NHIỆT ĐỘ: chỉnh nhiệt độ của chậu B, từ 0 °C đến 60 °C. Lúc đầu là 28 °C.
+         Mỗi lần bấm đổi 1 °C; giữ nút thì số đổi liên tục.
+     Dụng cụ chỉ dùng cho chậu B. Nếu học sinh thả dụng cụ vào chậu A, trang nhắc rằng chậu A là chậu đối chứng.
+     Dụng cụ thả khi chưa đặt đủ hai chậu, hoặc chậu thả ra ngoài bàn, cũng có lời nhắc.
+  3. Bấm BẮT ĐẦU THÍ NGHIỆM: 14 ngày trôi qua nhanh (Ngày 1, Ngày 3, Ngày 7, Ngày 14), hai cây lớn dần hoặc héo dần.
+     Nút TẠM DỪNG / TIẾP TỤC cho phép dừng lại để cả lớp cùng quan sát.
+  4. Quan sát kết quả: thùng (nếu có) được nhấc ra, nửa trước của hai chậu mở ra để thấy rễ trong đất. Bảng thông tin
+     hiện:
+       - bảng "So sánh hai chậu": nước, chất khoáng, không khí, ánh sáng, nhiệt độ, chiều cao và kết quả của mỗi chậu
+         (điều chậu B thiếu được tô đậm);
+       - thẻ "Quan sát chậu B": thân, lá, rễ, đất của chậu B và kết quả;
+       - kết luận: cây cần nước, chất khoáng, không khí, ánh sáng và nhiệt độ thích hợp để sống và phát triển.
+     Muốn thử điều kiện khác, bấm LÀM LẠI THÍ NGHIỆM.
+
+Gợi ý tình huống cho cả lớp
+  - Tưới nước, chỉnh lên 32 °C (bấm + bốn lần): chậu B khỏe như chậu A, vì đủ cả 5 yếu tố.
+  - Chỉ tưới nước, để nguyên 28 °C: cây sống nhưng sinh trưởng không tốt, vì nhiệt độ chưa thích hợp.
+  - Không tưới nước (32 °C): cây héo khô và chết.
+  - Tưới nước, thêm đất sỏi (32 °C): cây còi cọc, lá nhỏ và vàng nhạt, rễ ngắn và thưa.
+  - Tưới nước, úp thùng đen (32 °C): thân dài bất thường nhưng yếu, lá vàng nhạt hoặc trắng bệch.
+  - Tưới nước, úp thùng trong suốt (32 °C): thành thùng đọng hơi nước, lá rụng dần, rễ thối đen.
+  - Tưới nước, chỉnh xuống 10 °C hoặc lên 45 °C: cây không sống được (quá lạnh: sau 14 ngày; quá nóng: sau 7 ngày).
+  - Thiếu nhiều yếu tố cùng lúc (ví dụ thùng đen ở 28 °C): thẻ quan sát liệt kê từng nguyên nhân, cây suy yếu
+    nghiêm trọng.
+  Có thể cho học sinh đoán trước kết quả, rồi bấm BẮT ĐẦU THÍ NGHIỆM để kiểm tra.
+
+Ghi chú
+  - Các khoảng nhiệt độ (0–27 °C, 28–31 °C, 32–35 °C, 36–39 °C, 40–60 °C) và kết quả của từng khoảng theo đúng tài
+    liệu đặc tả của thí nghiệm. Thầy cô có thể nói thêm với học sinh rằng mỗi loại cây có khoảng nhiệt độ thích hợp
+    riêng.
+  - Chiều cao cuối cùng: chậu A luôn cao 25 cm; chậu B cao tùy điều kiện.
+
+
+THÍ NGHIỆM 2: TRAO ĐỔI KHÍ, NƯỚC VÀ CHẤT KHOÁNG CỦA THỰC VẬT VỚI MÔI TRƯỜNG
+---------------------------------------------------------------------------
+
+Mục tiêu
+  Học sinh thấy cây lấy gì từ môi trường và trả lại gì cho môi trường: khí ô-xi (O₂) và khí các-bô-níc (CO₂) đi vào
+  và đi ra ở lá khi cây hô hấp và khi cây quang hợp; nước và chất khoáng được rễ hút từ đất rồi đi lên thân, lên lá.
+  Lúc đầu đất trong chậu khô, lá nhỏ và hơi nhạt màu; làm xong mỗi phần, đất ẩm dần, lá xanh và tươi dần.
+
+Cách chơi
+  1. Đặt cây: đưa thẻ "Chậu cây" lên BÀN QUAN SÁT. Khi chưa có chậu trên bàn, các nút nội dung trong bảng thông tin
+     còn khóa. Bấm (hoặc chạm) vào lá, thân hoặc đất của cây để đọc về bộ phận đó. Bấm vào đất: chậu mở ra để thấy
+     rễ trong đất; nút VỀ BÀN QUAN SÁT (ở dưới màn hình) đưa về bàn.
+  2. Chọn nội dung trong bảng thông tin (CHỌN NỘI DUNG), theo thứ tự nào cũng được:
+       - TRAO ĐỔI KHÍ, rồi HÔ HẤP hoặc QUANG HỢP. Màn hình đến gần một chiếc lá, quanh lá có các phân tử O₂ và CO₂.
+         Hô hấp (trời tối): kéo O₂ vào lá, rồi kéo CO₂ từ lá ra môi trường. Quang hợp (trời nắng): kéo CO₂ vào lá,
+         rồi kéo O₂ từ lá ra môi trường. Kéo sai thì trang giải thích và phân tử bay về chỗ cũ.
+       - TRAO ĐỔI NƯỚC VÀ CHẤT KHOÁNG, rồi NƯỚC hoặc CHẤT KHOÁNG. Kéo "Bình tưới nước" vào đất (phần NƯỚC), kéo
+         "Túi/khay đất có chất khoáng" (túi PHÂN BÓN) vào đất chỗ có rễ (phần CHẤT KHOÁNG). Các hạt nước, hạt chất
+         khoáng đi từ rễ lên thân rồi lên lá. Dùng dụng cụ khi chưa chọn phần của nó, hoặc thả sai chỗ, có lời nhắc.
+     Xong một nội dung, nút của nội dung còn lại sáng lên kèm một câu gợi ý.
+  3. Dụng cụ tự do (dùng lúc nào cũng được sau khi đặt chậu):
+       - Kính phóng đại: thả vào lá, thân hoặc đất để xem phóng to trong một ô tròn; bấm ô tròn để cất kính.
+       - Hộp trong suốt: úp lên cây để thấy các khí quanh cây; bấm vào hộp để nhấc ra (hộp cũng tự nhấc ra khi
+         chọn một nội dung). Úp hộp khi đang làm một nội dung thì hộp tự nhấc ra ngay.
+  4. HOÀN THÀNH: bảng thông tin hiện kết luận, những điều học được và bảng tóm tắt. Nút TƯƠNG TÁC TỔNG HỢP cho thấy
+     mọi dòng trao đổi cùng lúc (khí ra vào ở lá, nước và chất khoáng đi lên từ rễ); sau đó nút đổi thành
+     XEM LẠI TƯƠNG TÁC TỔNG HỢP.
+
+Gợi ý tình huống cho cả lớp
+  - Trước khi kéo, hỏi học sinh: khi trời tối cây lấy khí nào vào? Khi có nắng thì sao? Rồi cho một bạn kéo thử.
+  - Cố ý kéo sai (ví dụ kéo CO₂ vào lá khi hô hấp) để cả lớp đọc lời giải thích.
+  - So sánh hô hấp và quang hợp: hai quá trình đổi chiều O₂ và CO₂.
+  - Úp hộp trong suốt trước và sau khi làm thí nghiệm để nói về khí quanh cây.
+  - Dùng kính phóng đại xem đất và rễ trước khi tưới nước, rồi xem lại sau khi tưới.
+  - Cuối giờ, mở TƯƠNG TÁC TỔNG HỢP để cả lớp tóm tắt bằng lời.
+
+Ghi chú
+  - Không cần làm theo thứ tự cố định; thanh tiến trình ở trên cho biết đã xong phần nào.
+  - Có thể chơi bằng chuột, bằng tay trên màn hình cảm ứng, hoặc chỉ bằng bàn phím (Tab để chọn, Enter để nhặt
+    phân tử hoặc dụng cụ, Tab đến chỗ thả, Enter để thả, Esc để hủy).
+
+
+THÍ NGHIỆM 3: TÌM HIỂU 5 YẾU TỐ CẦN THIẾT CHO SỰ SỐNG CỦA ĐỘNG VẬT
+------------------------------------------------------------------
+
+Mục tiêu
+  Học sinh thấy động vật cần đủ 5 yếu tố: thức ăn, nước, không khí, ánh sáng và nhiệt độ thích hợp. Hai gà con
+  giống hệt nhau (gà Ri, 7 ngày tuổi, nặng 65 g, khỏe mạnh). Chuồng 1 (viền xanh) là chuồng đối chứng, luôn có đủ
+  5 yếu tố: khay thức ăn, bát nước, đèn chiếu sáng, không đậy nắp, giữ ở 37 °C. Học sinh tự thiết lập chuồng 2
+  (viền cam), cho 7 ngày trôi qua, rồi so sánh hai chuồng.
+
+Cách chơi
+  1. Đặt chuồng: đưa thẻ "Chuồng 1" và "Chuồng 2" lên BÀN THÍ NGHIỆM. Thả ở đâu trên bàn cũng được: chuồng 1 tự về
+     bên trái, chuồng 2 về bên phải. Chuồng 1 có sẵn khay thức ăn, bát nước và đèn đang sáng.
+  2. Đặt gà: đưa "Gà con A" vào chuồng 1 và "Gà con B" vào chuồng 2. Bấm (hoặc chạm) vào một gà con trong chuồng để
+     xem bảng thông tin: độ tuổi, cân nặng, giới tính, màu lông, giống loài, tình trạng sức khỏe. Khi đã có kết quả,
+     bảng này ghi thêm cân nặng sau 7 ngày và kết quả của gà con đó.
+  3. Thiết lập môi trường cho chuồng 2, theo thứ tự nào cũng được:
+       - Khay thức ăn, Bát nước, Đèn chiếu sáng: thả vào chuồng 2. Thứ nào không thả vào thì gà con B thiếu thứ đó.
+       - Nắp chuồng: đậy kín chuồng 2, gà thiếu không khí; thành chuồng mờ hơi nước. Trước khi bắt đầu, bấm vào nắp
+         để nhấc ra. Các dụng cụ khác đã thả vào thì không lấy ra được.
+       - Nút − và + của CHUỒNG 2 trong BẢNG ĐIỀU KHIỂN NHIỆT ĐỘ: từ 0 °C đến 60 °C, lúc đầu là 37 °C. Mỗi lần bấm
+         đổi 1 °C; giữ nút thì số đổi liên tục. Nút của CHUỒNG 1 không đổi gì: chuồng 1 luôn giữ 37 °C.
+     Dụng cụ chỉ dùng cho chuồng 2: thả vào chuồng 1 thì trang nhắc rằng chuồng 1 luôn đủ 5 yếu tố. Đặt gà nhầm
+     chuồng, hoặc thả dụng cụ khi chưa đặt đủ hai chuồng và hai gà, cũng có lời nhắc.
+  4. Bấm BẮT ĐẦU QUAN SÁT, rồi BẮT ĐẦU trong hộp hỏi lại (bấm HỦY để quay lại chỉnh tiếp). Từ lúc này không thay đổi
+     được gì nữa. 7 ngày trôi qua nhanh (NGÀY 1 đến NGÀY 7). Gà con B thay đổi theo điều kiện của chuồng 2: đi tìm
+     thức ăn, tìm nước, kêu nhiều, thở gấp, vươn cổ, xòe cánh, run, xù lông, co cụm, lờ đờ, buồn ngủ, nằm xuống,
+     lông nhạt màu. Chuồng 2 mờ hơi nước (có nắp), tối (không có đèn), có hơi nóng bốc lên hoặc có sương giá (nhiệt độ
+     không thích hợp). Bảng thông tin ghi ngày, điều chuồng 2 đang thiếu, nhiệt độ và cân nặng của hai gà. Nút
+     TẠM DỪNG / TIẾP TỤC cho phép dừng lại để cả lớp cùng quan sát.
+  5. KẾT QUẢ THÍ NGHIỆM: bảng thông tin có ba thẻ:
+       - So sánh: bảng so sánh hai chuồng (thức ăn, nước, O₂, ánh sáng, nhiệt độ, cân nặng, kết quả; điều chuồng 2
+         thiếu được tô đậm) và kết luận;
+       - Phân tích: chuồng 2 đã được thiết lập thế nào, gà con B đã thay đổi ra sao, ảnh hưởng của từng yếu tố và của
+         nhiệt độ, và khi thiếu nhiều yếu tố cùng lúc;
+       - Hoàn thành: 5 yếu tố cần thiết cho sự sống của động vật, kết luận và các từ khóa (lần đầu mở có pháo giấy).
+     Muốn thử điều kiện khác, bấm LÀM LẠI THÍ NGHIỆM.
+
+Gợi ý tình huống cho cả lớp
+  - Thả đủ khay thức ăn, bát nước, đèn, không đậy nắp, chỉnh xuống 33 °C (bấm − bốn lần): gà con B khỏe như gà con A
+    và lớn lên 75 g, vì đủ cả 5 yếu tố.
+  - Như trên nhưng để nguyên 37 °C: gà sống nhưng hoạt động không bình thường (thở nhanh, xòe cánh), 72 g.
+  - Không thả khay thức ăn (33 °C): gà đi tìm thức ăn, yếu dần, không phát triển bình thường (68 g).
+  - Không thả bát nước (33 °C): gà kêu nhiều, đi tìm nước, suy yếu (62 g).
+  - Đậy nắp (33 °C): thành chuồng đọng hơi nước, gà thở gấp, vươn cổ, suy yếu (62 g).
+  - Không thả đèn (33 °C): chuồng tối, gà buồn ngủ, ít hoạt động (72 g).
+  - Chỉnh từ 28 °C đến 31 °C: gà run nhẹ, xù lông, sống nhưng hoạt động không bình thường.
+  - Chỉnh xuống 27 °C trở xuống hoặc lên 40 °C trở lên: gà không sống được sau 7 ngày (lạnh: run mạnh, co cụm;
+    nóng: thở gấp, xòe cánh).
+  - Thiếu nhiều yếu tố cùng lúc (ví dụ đậy nắp và không có đèn): thẻ Phân tích nêu từng nguyên nhân, gà suy yếu
+    nhiều hơn. Không thả gì vào chuồng 2 mà bấm bắt đầu ngay: gà không sống được.
+  Có thể cho học sinh đoán trước kết quả, rồi bấm BẮT ĐẦU QUAN SÁT để kiểm tra.
+
+Ghi chú
+  - Các khoảng nhiệt độ dùng chung với thí nghiệm 1 (0–27 °C, 28–31 °C, 32–35 °C, 36–39 °C, 40–60 °C), theo đúng
+    tài liệu đặc tả. Vì vậy chuồng 2 để nguyên 37 °C cho kết quả "sống nhưng hoạt động không bình thường", dù chuồng 1
+    ghi 37 °C và khỏe mạnh. Muốn chuồng 2 đủ 5 yếu tố, thầy cô cho học sinh chỉnh về 32–35 °C.
+  - Gà con A luôn tăng từ 65 g lên 75 g. Gà con B tăng ít hơn tùy điều kiện; gà không sống được thì không ghi cân nặng.
+  - Gà không sống được được thể hiện nhẹ nhàng: gà nằm xuống, nhắm mắt, lông nhạt màu.
+  - Mức ảnh hưởng của từng yếu tố (thiếu ánh sáng nhẹ nhất, thiếu nước hoặc không khí nặng nhất; thiếu nhiều yếu tố
+    thì nặng hơn) theo đúng tài liệu đặc tả.
+
+
+THÍ NGHIỆM 4: TRAO ĐỔI NƯỚC, KHÔNG KHÍ VÀ THỨC ĂN CỦA ĐỘNG VẬT VỚI MÔI TRƯỜNG
+-----------------------------------------------------------------------------
+
+Mục tiêu
+  Học sinh thấy con vật lấy từ môi trường khí ô-xi, nước và thức ăn, rồi thải ra môi trường khí các-bô-níc, chất cặn
+  bã và nước tiểu. Con vật trong thí nghiệm là một chú chuột bạch trên BÀN QUAN SÁT.
+
+Cách chơi
+  1. Đặt chuột: đưa thẻ "Chuột bạch" lên BÀN QUAN SÁT. Trước đó, hai nút chọn nội dung bị khóa và khay thức ăn, bát
+     nước, kính phóng đại chưa dùng được. Bấm (hoặc chạm) vào chuột để xem bảng thông tin của chuột.
+  2. Chọn một trong hai nội dung (trong bảng thông tin), theo thứ tự nào cũng được:
+       - TRAO ĐỔI KHÍ: máy quay đến gần, chuột quay ngang và trở nên trong suốt để thấy đường hô hấp và phổi (có chữ
+         PHỔI chỉ vào phổi). Kéo một phân tử O₂ trong không khí vào cơ thể chuột: phân tử đi qua mũi, đường hô hấp,
+         vào phổi. Sau đó một phân tử CO₂ hiện ra trong phổi: kéo nó ra ngoài cơ thể. Nút VỀ BÀN QUAN SÁT đưa máy quay
+         về bàn.
+       - TRAO ĐỔI NƯỚC, THỨC ĂN VÀ CHẤT THẢI: đưa "Khay thức ăn" lên bàn, cạnh chuột: chuột đi tới và ăn. Sau đó đưa
+         "Bát nước" lên bàn: chuột uống nước. Rồi "MỘT KHOẢNG THỜI GIAN SAU...": ánh sáng tối rồi sáng ba lần, chuột
+         về chỗ nghỉ; thẻ "BÊN TRONG CƠ THỂ CHUỘT" lần lượt hiện bốn dòng; chuột để lại chất cặn bã rồi nước tiểu.
+         Phần này tự chạy; nút TẠM DỪNG / TIẾP TỤC cho phép dừng lại để cả lớp cùng quan sát.
+  3. Kính phóng đại: đưa kính lên chuột, lên khay thức ăn hay bát nước để nhìn gần. Bấm vào hình phóng to để cất
+     kính.
+  4. Khi xong cả hai nội dung: "THÍ NGHIỆM HOÀN THÀNH!", sáu dòng hạt nhỏ cùng chạy vào và ra khỏi cơ thể chuột (O₂,
+     NƯỚC, THỨC ĂN đi vào; CO₂, CHẤT CẶN BÃ, NƯỚC TIỂU đi ra); nút TẠM DỪNG / TIẾP TỤC giữ các dòng hạt lại để cả lớp
+     nhìn kỹ. Bảng thông tin hiện sáu dòng đã làm, KẾT QUẢ QUAN SÁT,
+     KẾT LUẬN với các từ khóa và BẢNG TỔNG HỢP. Nút XEM LẠI TƯƠNG TÁC chiếu lại sáu lần trao đổi, mỗi lần kèm một câu
+     giải thích; DỪNG để dừng lại, TIẾP TỤC để chạy tiếp, XEM LẠI để chiếu lại từ đầu.
+
+Gợi ý tình huống cho cả lớp
+  - Cho học sinh đoán trước: chuột lấy gì vào, thải gì ra? Rồi làm để kiểm tra.
+  - Thử kéo CO₂ trong không khí vào cơ thể chuột: trang nhắc lấy O₂ vào trước. Khi CO₂ đã hiện trong phổi, thử kéo
+    nó vào sâu trong cơ thể: trang nhắc đưa CO₂ ra ngoài môi trường.
+  - Thử đưa bát nước trước khay thức ăn: trang nhắc cho chuột ăn trước. Đặt khay hay bát xa chuột: trang nhắc đặt gần
+    chuột hơn.
+  - Làm phần thức ăn và nước trước phần khí: bước SỬ DỤNG chỉ mở khi chuột đã lấy đủ O₂, nước và thức ăn.
+  - Sau khi xong, dùng XEM LẠI TƯƠNG TÁC và DỪNG để cả lớp nói lại từng lần trao đổi.
+
+Ghi chú
+  - Thanh tiến trình có bốn bước: CHUỘT, LẤY VÀO, SỬ DỤNG, THẢI RA.
+  - Chất cặn bã và nước tiểu ở lại trên bàn đến hết thí nghiệm; LÀM LẠI THÍ NGHIỆM dọn sạch bàn.
+
+
+THÍ NGHIỆM 5: TÌM HIỂU CƠ QUAN SINH SẢN CỦA THỰC VẬT CÓ HOA VÀ QUÁ TRÌNH TẠO QUẢ, HẠT Ở CÂY CÀ CHUA
+---------------------------------------------------------------------------------------------------
+
+Mục tiêu
+  Học sinh nhận ra cơ quan sinh sản của hoa là nhị và nhụy, tự làm thụ phấn và thụ tinh trên một bông hoa cà chua
+  được bổ dọc, rồi xem 30 ngày trôi qua để thấy bầu nhụy phát triển thành quả và noãn phát triển thành hạt.
+
+Cách chơi
+  1. Đặt hoa: kéo thẻ "Hoa cà chua" từ KHAY DỤNG CỤ lên BÀN QUAN SÁT. Bấm (hoặc chạm) vào hoa để xem bảng thông tin
+     của hoa.
+  2. Kính lúp: kéo thẻ "Kính lúp 3D" đến gần hoa để phóng to hoa. Bấm vào kính để cất kính.
+  3. Bấm QUAN SÁT CẤU TẠO HOA: nửa trước của hoa mở ra, thấy bên trong hoa. Bấm lần lượt vào chấm đang nhấp nháy để
+     xem tám bộ phận theo thứ tự: NHỊ, CHỈ NHỊ, BAO PHẤN, NHỤY, ĐẦU NHỤY, VÒI NHỤY, BẦU NHỤY, NOÃN. Mỗi bộ phận hiện
+     tên và đường chỉ vào; thẻ BỘ PHẬN CỦA HOA trong bảng thông tin ghi lại các bộ phận đã xem. Mỗi lần em bấm đúng
+     chấm, máy quay tiến lại gần bộ phận đó; chấm nhấp nháy tiếp theo luôn nằm trong khung hình để em bấm tiếp.
+  4. Thụ phấn: bấm THỰC HIỆN THỤ PHẤN. Kéo thẻ "Que lấy phấn" đến bao phấn để lấy hạt phấn (thẻ hiện chữ CÓ PHẤN),
+     rồi kéo que đến đầu nhụy: "Thụ phấn đã xảy ra."
+  5. Thụ tinh: bấm vào hạt phấn trên đầu nhụy: hạt phấn nảy mầm thành ỐNG PHẤN. Kéo đầu ống phấn đi xuống theo vòi
+     nhụy đến bầu nhụy, rồi đến một noãn. Sau đó kéo TẾ BÀO SINH DỤC ĐỰC vào bên trong noãn, nơi có TẾ BÀO SINH DỤC
+     CÁI: "THỤ TINH ĐÃ XẢY RA".
+  6. Tạo quả và hạt: bấm BẮT ĐẦU QUAN SÁT SỰ TẠO QUẢ VÀ HẠT. Thời gian tua nhanh (thẻ THỜI GIAN dưới cảnh 3D, từ
+     Ngày 0 đến Ngày 30) và dừng ở ba mốc:
+       - Ngày 7: bầu nhụy đã thành quả (mũi tên BẦU NHỤY → QUẢ). Bấm TIẾP TỤC TUA NHANH.
+       - Ngày 14: bấm vào quả để nhìn vào bên trong: noãn đã thành hạt. Bấm TIẾP TỤC TUA NHANH.
+       - Ngày 30: quả đã chín đỏ. Bấm vào quả để hái và cắt đôi quả trên đĩa: thấy thịt quả, phần dịch nhầy và
+         nhiều hạt.
+     Nút TẠM DỪNG / TIẾP TỤC cho phép dừng thời gian lại để cả lớp cùng quan sát.
+  7. Kết quả: bấm XEM KẾT QUẢ. Bảng thông tin hiện HOÀN THÀNH với chuỗi từ NHỊ đến QUẢ CHÍN CÓ HẠT, KẾT QUẢ THÍ
+     NGHIỆM (chín dòng) và SƠ ĐỒ KIẾN THỨC CUỐI CÙNG. Muốn chơi lại, bấm LÀM LẠI THÍ NGHIỆM.
+
+Gợi ý tình huống cho cả lớp
+  - Cho học sinh đoán trước: bộ phận nào của hoa sẽ thành quả, bộ phận nào sẽ thành hạt? Rồi làm để kiểm tra.
+  - Thử kéo kính lúp hay que lấy phấn trước khi đặt hoa: trang nhắc đặt hoa lên bàn trước. Thử thả hoa xuống bãi cỏ
+    thay vì lên bàn: trang nhắc đặt hoa lên bàn thí nghiệm.
+  - Thử bấm một chấm không theo thứ tự: trang nhắc nên quan sát bộ phận nào trước.
+  - Thử đưa que đến cánh hoa thay vì bao phấn: trang nhắc đưa que đến bao phấn. Khi que đã có phấn, thử chạm que vào
+    cánh hoa thay vì đầu nhụy: vài hạt phấn rơi xuống và trang nhắc đưa hạt phấn đến đầu nhụy.
+  - Thử kéo ống phấn ra ngoài vòi nhụy, hoặc thả tế bào sinh dục đực ở ngoài noãn: trang nhắc đường đi đúng.
+  - Sau khi xong, dùng SƠ ĐỒ KIẾN THỨC CUỐI CÙNG để cả lớp nói lại từng bước, từ nhị đến quả chín có hạt.
+
+Ghi chú
+  - Thanh tiến trình có sáu bước: CẤU TẠO HOA, THỤ PHẤN, THỤ TINH, QUẢ, HẠT, CÂY CON. Thí nghiệm dừng ở quả chín có
+    hạt, nên bước CÂY CON vẫn khóa.
+  - Hoa trong thí nghiệm được phóng to và bổ dọc để dễ nhìn; một bông hoa cà chua thật chỉ to bằng đầu ngón tay.
+
+
+THÍ NGHIỆM 6: TÌM HIỂU SỰ HÌNH THÀNH CÂY CON TỪ HẠT, RỄ, THÂN VÀ LÁ CỦA THỰC VẬT
+--------------------------------------------------------------------------------
+
+Mục tiêu
+  Học sinh thấy cây con có thể hình thành từ những bộ phận khác nhau của thực vật: từ hạt (hạt đậu xanh), từ rễ (rễ
+  khoai lang), từ thân (củ khoai tây có mắt) và từ lá (lá cây thuốc bỏng). Bốn chậu đã có sẵn đất. Học sinh có thể
+  dùng 1, 2, 3 hoặc cả 4 chậu, cho 14 ngày trôi qua, phân loại cây con theo bộ phận đã trồng, rồi xem cây con lớn
+  lên thành cây trưởng thành.
+
+Cách chơi
+  1. Đặt chậu: kéo các thẻ "Chậu 1 – ĐẬU XANH", "Chậu 2 – KHOAI LANG", "Chậu 3 – KHOAI TÂY", "Chậu 4 – THUỐC BỎNG"
+     từ KHAY DỤNG CỤ lên đúng vị trí có số trên bàn. Đặt sai vị trí, trang nhắc "Hãy đặt chậu vào đúng vị trí."
+  2. Đặt vật mẫu: kéo mỗi vật mẫu vào đúng chậu của nó: hạt đậu xanh vào chậu 1, rễ khoai lang vào chậu 2, củ khoai
+     tây có mắt vào chậu 3, lá thuốc bỏng vào chậu 4. Đặt sai chậu, trang nói chậu đúng. Nếu chậu của vật mẫu chưa có
+     trên bàn, trang nhắc đặt chậu trước.
+  3. Tưới nước: kéo bình tưới đến chậu đã có vật mẫu; nước chảy ra, đất sẫm màu lại. Mỗi chậu chỉ tưới một lần. Thả
+     bình tưới ra ngoài chậu hoặc vào chậu chưa có vật mẫu, trang nhắc "Hãy tưới nước cho chậu có cây."
+  4. Kính phóng đại 3D (dùng lúc nào cũng được): kéo kính đến một chậu đã có vật mẫu để nhìn gần: HẠT ĐẬU XANH, RỄ
+     KHOAI LANG, MẮT KHOAI TÂY, MÉP LÁ THUỐC BỎNG. Bấm vào kính để cất đi; đến NGÀY 14 kính tự cất. Kính chỉ để quan
+     sát, không thay đổi gì.
+  5. Khi có ít nhất 1 chậu đã đủ chậu, vật mẫu và nước, nút ▶ BẮT ĐẦU QUAN SÁT mở (trước đó, bấm vào nút sẽ thấy lời
+     nhắc cần làm gì). Trước khi bấm vẫn có thể đặt thêm chậu. Bấm nút: các chậu đã chuẩn bị xong lớn dần qua NGÀY 0,
+     2, 4, 7, 14 (thẻ THỜI GIAN); chậu chưa chuẩn bị xong đứng yên. Ngày 2, hạt đậu xanh bắt đầu nảy mầm. Nút TẠM
+     DỪNG / TIẾP TỤC cho phép dừng lại để cả lớp cùng quan sát. Sau khi bắt đầu, bàn bị khóa: muốn dùng thêm chậu,
+     bấm LÀM LẠI THÍ NGHIỆM.
+  6. NGÀY 14: cây con đã hình thành (thẻ CÂY CON ĐÃ HÌNH THÀNH):
+       - đậu xanh: hạt nứt vỏ, mọc rễ, thân và lá;
+       - khoai lang: từ rễ củ mọc lên các chồi có lá;
+       - khoai tây: từ các mắt của củ mọc lên mầm;
+       - thuốc bỏng: ở các khía dọc mép lá mọc ra những cây con nhỏ có rễ.
+     Bấm (hoặc chạm) vào một chậu để nhìn gần cây con của chậu đó; bấm QUAY LẠI QUAN SÁT 4 CHẬU để trở về.
+  7. Phân loại: KHAY DỤNG CỤ đổi thành các thẻ HẠT, RỄ, THÂN, LÁ (chỉ thẻ của những chậu đã dùng). Kéo mỗi thẻ vào
+     đúng cây. Đúng: "Chính xác!", thẻ ở lại bên cây. Sai: thẻ trở về khay, "Chưa đúng. Hãy quan sát lại thí nghiệm."
+  8. Bấm TIẾP TỤC TUA NHANH: cây lớn lên qua CÂY CON → CÂY LỚN DẦN → CÂY TRƯỞNG THÀNH.
+  9. Kết quả: bảng thông tin hiện KẾT QUẢ THÍ NGHIỆM, BẢNG SO SÁNH, SƠ ĐỒ TỔNG KẾT và KẾT LUẬN (chỉ những chậu đã
+     dùng); trên bàn, mỗi cây có một tấm nhãn, ví dụ "HẠT → CÂY ĐẬU XANH". Muốn chơi lại, bấm LÀM LẠI THÍ NGHIỆM.
+
+Gợi ý tình huống cho cả lớp
+  - Dùng cả 4 chậu để so sánh bốn cách hình thành cây con trong cùng một lần quan sát.
+  - Dùng 1 chậu (ví dụ chỉ chậu 4, lá thuốc bỏng) và cho học sinh đoán trước cây con sẽ mọc ra từ đâu, rồi bấm BẮT
+    ĐẦU QUAN SÁT để kiểm tra.
+  - Chuẩn bị 2 chậu nhưng chỉ tưới 1 chậu rồi bấm BẮT ĐẦU QUAN SÁT: chậu chưa tưới không lớn, vì chỉ những chậu đã
+    chuẩn bị xong mới lớn.
+  - Trước khi bắt đầu, dùng kính phóng đại 3D ở mắt khoai tây và mép lá thuốc bỏng; đến NGÀY 14, nhìn gần chậu đó để
+    thấy cây con mọc ra đúng từ những chỗ ấy.
+  - Ở bước phân loại, để học sinh thử thả một thẻ sai rồi tự sửa.
+
+Ghi chú
+  - Củ khoai lang là rễ (rễ củ, phình to chứa chất dự trữ); củ khoai tây là thân (thân củ, các mắt là chồi). Thầy cô
+    có thể giải thích thêm vì sao hai loại "củ" này lại là hai bộ phận khác nhau.
+  - Khi dùng ít hơn 4 chậu, lời khen cuối bước phân loại là "Em đã phân loại đúng tất cả." và nút trở về là QUAY LẠI
+    QUAN SÁT CÁC CHẬU.
+  - Chơi bằng bàn phím: Tab đến một thẻ, Enter để chọn, Tab đến chỗ đặt (tên chỗ đặt được đọc đầy đủ), Enter để đặt;
+    Esc để bỏ chọn.
+
+
+THÍ NGHIỆM 7: TÌM HIỂU SỰ SINH SẢN VÀ VÒNG ĐỜI CỦA ĐỘNG VẬT ĐẺ TRỨNG – BƯỚM
+---------------------------------------------------------------------------
+
+Mục tiêu
+  Học sinh quan sát sự sinh sản của bướm (giao phối, thụ tinh, đẻ trứng) và vòng đời của bướm qua 4 giai đoạn:
+  trứng → sâu non → nhộng → bướm trưởng thành. Trên bàn là một góc vườn có cây với chiếc lá lớn, cành cây và bông
+  hoa hồng.
+
+Cách chơi
+  1. Đặt bướm: kéo thẻ "BƯỚM ĐỰC" và "BƯỚM CÁI" từ khay, thả vào KHU VỰC QUAN SÁT (góc vườn). Hai con bướm bay đến
+     đậu trên cành cây. Thả ra ngoài góc vườn thì có lời nhắc.
+  2. Giao phối: kéo bướm đực đến gần bướm cái (kéo con bướm đực đang đậu trên cành, hoặc thẻ "BƯỚM ĐỰC" trong khay;
+     không dùng chuột thì chọn nút "Bướm đực trên cành"). Thả chỗ khác thì bướm đực bay về chỗ cũ và có lời nhắc.
+     Hai con bướm quay đuôi vào nhau để giao phối.
+  3. Thụ tinh: một tấm thẻ cho thấy tinh trùng của bướm đực bơi đến kết hợp với trứng của bướm cái, thành trứng đã
+     thụ tinh. Bấm ▶ TIẾP TỤC.
+  4. Đẻ trứng: kéo thẻ "BƯỚM CÁI" lên chiếc lá lớn. Bướm cái đẻ từng quả trứng ở mặt dưới lá, rồi hai con bướm bay
+     đi. Có thể kéo KÍNH LÚP đến cụm trứng để nhìn gần; nhấp vào kính để cất đi.
+  5. Trứng nở: bấm ▶ CHUYỂN SANG GIAI ĐOẠN NỞ. Trứng sẫm màu dần (Ngày 3), sâu non chui ra (Ngày 7) và bò lên mép lá.
+  6. Cho sâu ăn: kéo thẻ "LÁ CÂY" đến gần sâu non. Sâu ăn lá, lớn nhanh và lột xác 3 lần (lớp da cũ còn lại trên
+     lá). Bất cứ lúc nào sâu còn trên lá, kéo THƯỚC ĐO đến gần sâu để đo chiều dài (3 mm, 8 mm, 16 mm, 28 mm, 42 mm);
+     thước để yên thì số đo tự đổi sau mỗi lần lột xác. Nhấp vào số đo để cất thước. Sâu trưởng thành bò sang cành
+     cây, treo mình và hóa nhộng (Ngày 14).
+  7. Nhộng: có thể kéo kính lúp đến nhộng. Bấm [ MẶT CẮT 3D ]: vỏ nhộng trong suốt, thấy cánh, mắt kép, chân và vòi
+     hút đang hình thành (Ngày 18). Nhấp vào các chấm sáng để xem tên từng bộ phận.
+  8. Vũ hóa: bấm ▶ TUA NHANH THỜI GIAN VŨ HÓA (chỉ bấm được sau khi đã xem mặt cắt). Vỏ nhộng nứt, bướm chui ra, đôi
+     cánh nhỏ và ướt lớn dần, khô rồi xòe rộng (Ngày 28); bướm bay đến bông hoa hút mật.
+  9. Sắp xếp vòng đời: khay đổi thành bốn thẻ TRỨNG, SÂU NON, NHỘNG, BƯỚM TRƯỞNG THÀNH (xáo trộn). Kéo mỗi thẻ vào
+     đúng vị trí trên bàn, từ VỊ TRÍ 1 đến VỊ TRÍ 4. Đặt sai thì có lời nhắc và dòng Gợi ý hiện trong bảng thông tin.
+  10. Kết quả: bảng thông tin hiện HOÀN THÀNH THÍ NGHIỆM, SƠ ĐỒ TỔNG HỢP (từ BƯỚM ĐỰC + BƯỚM CÁI đến THẾ HỆ BƯỚM MỚI)
+      và KẾT LUẬN. Muốn chơi lại, bấm LÀM LẠI THÍ NGHIỆM.
+  Trong lúc giao phối, lúc sâu lớn và lúc vũ hóa, nút TẠM DỪNG / TIẾP TỤC cho phép dừng lại để cả lớp cùng quan sát.
+  Không dùng chuột: Tab đến một thẻ, Enter để chọn, Tab đến nơi đặt, Enter để đặt.
+
+Gợi ý tình huống cho cả lớp
+  - Trước khi bấm ▶ CHUYỂN SANG GIAI ĐOẠN NỞ, cho học sinh dùng kính lúp quan sát cụm trứng và đoán trứng sẽ nở ra
+    con gì.
+  - Đo sâu non bằng thước sau mỗi lần lột xác: chiều dài tăng từ 3 mm lên 42 mm. Hỏi học sinh vì sao sâu phải lột
+    xác.
+  - Dừng (TẠM DỪNG) khi sâu treo mình trên cành để cả lớp thấy sâu hóa nhộng.
+  - Trước khi xem mặt cắt, cho học sinh đoán bên trong nhộng có gì.
+  - Ở bước sắp xếp, cho học sinh tự xếp trước rồi mới xem Gợi ý.
+
+Ghi chú
+  - Chiều dài của sâu non và các mốc ngày (0, 3, 7, 14, 18, 28) là số minh họa của thí nghiệm, không phải số đo
+    của một loài bướm cụ thể.
+  - Bướm giao phối quay đuôi vào nhau, như bướm thật.
+
+
+THÍ NGHIỆM 8: TÌM HIỂU SỰ SINH SẢN VÀ VÒNG ĐỜI CỦA ĐỘNG VẬT ĐẺ CON – HEO
+------------------------------------------------------------------------
+
+Mục tiêu
+  Học sinh quan sát sự sinh sản của heo, một loài động vật đẻ con (tinh trùng và trứng, thụ tinh, hợp tử), và vòng
+  đời của heo: hợp tử → phôi → thai → heo con → heo con lớn dần → heo trưởng thành. Cuối cùng học sinh xếp tám giai
+  đoạn theo đúng thứ tự của vòng đời.
+
+Cách chơi
+  1. Đặt heo: đưa thẻ "HEO ĐỰC" và "HEO CÁI" từ KHAY DỤNG CỤ lên BÀN QUAN SÁT, thứ tự nào cũng được. Thả ra ngoài
+     bàn thì có lời nhắc. Khi một con heo đã đứng trên bàn, bấm (hoặc chạm) vào thẻ của nó để xem bảng thông tin của
+     con heo đó. Đặt xong cả hai, bấm ▶ BẮT ĐẦU QUAN SÁT SỰ SINH SẢN VÀ VÒNG ĐỜI.
+  2. Nhận biết: bấm vào con heo bên trái, rồi con heo bên phải, để biết con nào là heo đực, con nào là heo cái. Bấm
+     chỗ khác thì có lời nhắc.
+  3. Tinh trùng và trứng: một đĩa kính có tinh trùng và trứng hiện ra trên bàn. Bấm vào tinh trùng và vào trứng để
+     biết tên của chúng, rồi đưa tinh trùng vào KHU VỰC HEO ĐỰC và trứng vào KHU VỰC HEO CÁI. Có thể dùng KÍNH PHÓNG
+     ĐẠI để nhìn rõ.
+  4. Thụ tinh: cảnh chuyển vào bên trong cơ thể heo mẹ, nơi mười tinh trùng bơi quanh một trứng lớn. Kéo một tinh
+     trùng thả gần trứng: tinh trùng chui vào, trứng sáng lên, các tinh trùng khác mờ đi và hiện dòng THỤ TINH ĐÃ XẢY
+     RA. Thả xa trứng thì có lời nhắc.
+  5. Hợp tử: đưa KÍNH PHÓNG ĐẠI đến hợp tử để nhìn rõ. Bấm vào vòng kính để cất kính, rồi bấm vào hợp tử. Bấm
+     ▶ THEO DÕI HỢP TỬ PHÁT TRIỂN.
+  6. Phôi: THANH THỜI GIAN có 4 mốc (Ngày 0, Ngày 10, Ngày 20, Ngày 30). Bấm vào mốc, kéo thanh trượt hoặc dùng phím
+     mũi tên; mốc sau chỉ mở khi đã xem mốc trước. Tế bào phân chia, tụ thành khối rồi cong lại thành cơ thể nhỏ có
+     đầu. Ở Ngày 30, đưa kính đến phôi.
+  7. Thai: các mốc Ngày 30, Ngày 70, Gần ngày sinh. Thai lớn dần trong một bọc màu hồng (tượng trưng cho cơ thể heo
+     mẹ). Đến mốc Gần ngày sinh, bấm vào đầu, thân, chân và đuôi của thai (tai cũng bấm được nhưng không bắt buộc),
+     rồi đưa kính đến thai.
+  8. Heo con ra đời: bàn trong vườn trở lại với heo mẹ và heo con mới sinh (mắt đã mở). Bấm vào heo con, rồi đưa
+     kính đến heo con: mắt, tai, chân và thân lần lượt sáng lên kèm tên.
+  9. Heo con lớn dần: các mốc 1 tuần, 2 tuần, 1 tháng, 2 tháng; heo con lớn nhanh và tập ăn. Sau đó ba heo con (mới
+     sinh, 1 tháng, 2 tháng) đứng cạnh nhau: bấm vào từng con để so sánh kích thước.
+  10. Heo trưởng thành: các mốc 2 tháng, 6 tháng, 1 năm; mỗi mốc kèm vài đặc điểm trong bảng thông tin.
+  11. Sắp xếp: khay đổi thành 8 thẻ giai đoạn xáo trộn. Đưa mỗi thẻ vào một ô từ VỊ TRÍ 1 đến VỊ TRÍ 8 trên bàn
+      (hàng trên 1-4 từ trái sang phải, hàng dưới 5-8 từ phải sang trái), từ TINH TRÙNG + TRỨNG đến HEO TRƯỞNG
+      THÀNH. Thẻ đặt sai trở về khay kèm lời nhắc.
+  12. Kết quả: bảng thông tin hiện HOÀN THÀNH THÍ NGHIỆM!, sơ đồ tổng hợp, KẾT LUẬN và KẾT THÚC THÍ NGHIỆM. Nút XEM
+      LẠI THÍ NGHIỆM mở danh sách chín giai đoạn để đọc lại (thí nghiệm giữ nguyên, hình 3D không chạy lại). Muốn
+      chơi lại, bấm LÀM LẠI THÍ NGHIỆM.
+  Xong mỗi giai đoạn, bảng thông tin ghi "Em đã hoàn thành giai đoạn này." và nút ▶ TIẾP TỤC hiện ngay dưới khung
+  hình 3D.
+
+Gợi ý tình huống cho cả lớp
+  - Trước khi bấm BẮT ĐẦU, mở bảng thông tin của hai con heo và hỏi: con nào là heo đực? Dựa vào đâu?
+  - Ở giai đoạn tinh trùng và trứng, cho học sinh thử đưa trứng vào khu vực HEO ĐỰC để thấy lời nhắc, rồi hỏi: tế
+    bào nào do heo cái tạo ra?
+  - Ở bước thụ tinh, hỏi: có mười tinh trùng, nhưng mấy tinh trùng kết hợp với trứng?
+  - Trước mốc Ngày 30, hỏi học sinh: phôi sẽ trông như thế nào?
+  - So sánh ba heo con: con nào lớn hơn, đi vững hơn? Vì sao heo con 2 tháng đã ăn thêm được thức ăn?
+  - Ở bước sắp xếp, cho học sinh tự xếp trước, rồi so với sơ đồ tổng hợp ở cuối.
+
+Ghi chú
+  - Heo mang thai khoảng 114 ngày. Các mốc của phôi và thai là mốc minh họa của thí nghiệm; hình 3D của phôi và thai
+    là hình đơn giản.
+  - Heo con mới sinh đã mở mắt. Kích thước của ba heo con chỉ để so sánh (nhỏ, vừa, lớn), không phải cân nặng thật.
+  - Các tinh trùng bơi vài giây khi vừa hiện ra và mỗi lần được bấm, rồi nằm yên để dễ quan sát; nếu máy bật chế độ
+    giảm chuyển động thì chúng không bơi.

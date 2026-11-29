@@ -1,0 +1,91 @@
+/* Design tokens and the shared paper look. Colours come from the low-poly palette (src/lib/lowpoly.ts); the darker
+   coral and the pine are the text-safe variants measured in docs/PROMPT.md (ACCESSIBILITY). */
+:root {
+  --paper: #fff6e4; --paper-hi: #fffaf0; --paper-2: #fdecd2; --paper-3: #f6e2c4; --ink: #22303c; --ink-2: #4a5661;
+  --coral: #e9684a; --coral-dark: #b84a2c; --coral-darker: #963a20; --pine: #3f7d62; --pine-dark: #2f604b;
+  --sand: #ecd3a0; --haze: #f8dcc0; --sky: #66a9cf; --sky-pale: #f7ead9; --leaf: #74a857; --ochre: #e0a646; --white: #fff;
+  --line: #8a7660;         /* 3:1+ on paper: card and control borders */
+  --shadow: 0 1px 0 rgb(34 48 60 / 0.08), 0 0.5rem 1.25rem -0.75rem rgb(34 48 60 / 0.45);
+  --shadow-lift: 0 2px 0 rgb(34 48 60 / 0.08), 0 0.9rem 1.8rem -0.9rem rgb(34 48 60 / 0.55);
+
+  /* fluid type: a small modular scale (about 1.2), body never under 1rem, headings up to about 2.25rem */
+  --fs-0: clamp(1rem, 0.94rem + 0.3vw, 1.125rem);
+  --fs-1: clamp(1.0625rem, 0.99rem + 0.36vw, 1.25rem);
+  --fs-2: clamp(1.1875rem, 1.06rem + 0.6vw, 1.5rem);
+  --fs-3: clamp(1.375rem, 1.17rem + 1vw, 1.875rem);
+  --fs-4: clamp(1.625rem, 1.33rem + 1.45vw, 2.25rem);
+  /* the big captions over the 3D view (NGÀY 3…): smaller where the screen is low (phones held sideways) */
+  --fs-caption: clamp(1.75rem, min(1.2rem + 2.6vw, 7svh), 3.25rem);
+
+  --sp-1: 0.25rem; --sp-2: 0.5rem; --sp-3: 0.75rem; --sp-4: 1rem; --sp-5: 1.5rem; --sp-6: 2rem; --sp-7: 3rem;
+  --r-1: 0.375rem; --r-2: 0.75rem; --r-3: 1.125rem;
+  --target: max(44px, 2.75rem);   /* touch targets: at least 44 CSS px */
+  --measure: 70ch;
+  --safe-t: env(safe-area-inset-top, 0px); --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px); --safe-l: env(safe-area-inset-left, 0px);
+
+  --font-body: 'Be Vietnam Pro', 'Be Vietnam Pro Fallback', system-ui, sans-serif;
+  --font-head: 'Oswald', 'Oswald Fallback', 'Be Vietnam Pro', 'Arial Narrow', sans-serif;
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-family: var(--font-body); background: var(--paper); color: var(--ink); }
+body { margin: 0; min-height: 100dvh; font-size: var(--fs-0); line-height: 1.5; overflow-wrap: break-word; -webkit-tap-highlight-color: transparent; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.2; font-weight: 700; }
+p, ul, ol, figure { margin: 0; }
+img, svg, canvas { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; word-spacing: inherit; }
+a { color: var(--pine-dark); text-underline-offset: 0.15em; }
+
+/* Focus: a thick ink ring with a paper halo, so it shows on paper, on coral and over the 3D picture (2.4.7, 1.4.11). */
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 7px var(--paper); }
+:focus:not(:focus-visible) { outline: none; }
+
+.visually-hidden {
+  position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important;
+  overflow: hidden !important; clip: rect(0 0 0 0) !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important;
+}
+
+/* Folded paper card: two facets of cream split by a soft crease, ink text. Both facets are at least as light as
+   --paper, so pine (4.5:1) and dark coral (4.8:1) text stay readable on either. */
+.paper {
+  background: linear-gradient(162deg, var(--paper-hi) 0 58%, var(--paper) 58% 100%);
+  color: var(--ink); border: 1px solid rgb(138 118 96 / 0.55); border-radius: var(--r-2); box-shadow: var(--shadow);
+}
+.heading { font-family: var(--font-head); font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; }
+
+/* Buttons: the main one in the darker coral with white text (5.2:1), the quiet one on paper with an ink border. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  min-height: var(--target); min-width: var(--target); padding: 0.45em 1.1em; border-radius: var(--r-2);
+  border: 2px solid var(--ink); background: var(--paper); color: var(--ink); font-weight: 700; line-height: 1.25;
+  text-align: center; text-decoration: none; cursor: pointer; touch-action: manipulation; user-select: none;
+  transition: background-color 120ms, transform 120ms, box-shadow 120ms;
+}
+.btn:hover { background: var(--paper-3); }
+.btn:active { transform: translateY(1px); }
+.btn[disabled], .btn[aria-disabled='true'] { cursor: not-allowed; opacity: 1; background: var(--paper-2); color: var(--ink-2); border-color: var(--ink-2); border-style: dashed; }
+.btn-primary { background: var(--coral-dark); border-color: var(--coral-dark); color: var(--white); }
+.btn-primary:hover { background: var(--coral-darker); border-color: var(--coral-darker); }
+.btn-done { background: var(--pine); border-color: var(--pine); color: var(--white); }
+.icon-btn {
+  display: inline-grid; place-items: center; width: var(--target); height: var(--target); padding: 0; border-radius: 50%;
+  border: 2px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; touch-action: manipulation;
+}
+.icon-btn:hover { background: var(--paper-3); }
+.icon-btn svg { width: 1.5rem; height: 1.5rem; }
+
+/* The paper copy of a tray card that follows the pointer while it is dragged (src/lib/core/drag.ts). */
+.drag-ghost {
+  position: fixed; left: 0; top: 0; z-index: 60; display: flex; align-items: center; gap: var(--sp-2);
+  max-width: 14rem; padding: var(--sp-2) var(--sp-3); pointer-events: none; font-weight: 700; line-height: 1.25;
+  box-shadow: var(--shadow-lift); will-change: transform;
+}
+.drag-ghost-icon svg { width: 2.25rem; height: 2.25rem; }
+body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+}

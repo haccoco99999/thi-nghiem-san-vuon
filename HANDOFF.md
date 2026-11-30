@@ -1,5 +1,64 @@
 # HANDOFF.md
 
+## AFTER DONE: the Vietnamese countryside (đồng quê) around the lab (owner's requests, session 8, 30 Nov)
+The garden's backdrop (a round meadow with pines, round trees and rocks) is now a Vietnamese village and its rice
+fields, in the reference's low-poly style, all built in code (no assets). Asked for in four steps: the countryside
+(ruộng vườn, lúa chín), "use the skills, keep it fast", the dark earth round the land turned into a river, and the
+houses of the three regions, the village's trees, a đình and a chùa between the second and third house.
+- Files: src/lib/world/countryside-layout.ts says where everything stands (pure math, no three.js; tested in node by
+  tests/unit/countryside.test.ts), src/lib/world/countryside.ts builds the meshes. garden.ts loads both inside
+  build() (a dynamic import: the home page's first view imports garden.ts for SPOTS and the shots, and a static import
+  took its JavaScript from 57.4 to 77.8 kB gzip, over the 60 kB budget; now 57.0 kB), runs the build steps
+  (`createCountryside(kits, L).steps(...)`, a break after each) and draws the sky last (renderOrder 3).
+- What is there: the lab's yard on raised village land (lotus pond and washing jetty, earth paths, vegetable beds); a
+  river round the village's bank, with a causeway road over it, a landing and a boat (xuồng ba lá), water coconut
+  (dừa nước) and two coconut palms leaning over it; on the plain ripe rice paddies with dikes, harvested plots with
+  haystacks, a flooded plot with egrets, a buffalo in the river, a scarecrow, egrets flying. In the hamlet behind the
+  lab, from west to east: the northern house (nhà ba gian hai chái: tiled four-slope roof, veranda posts, panel doors,
+  brick yard, rain tank, hibiscus hedge), the central house (nhà rường: yin-yang tiles, upturned corners, stone
+  plinth, screen wall, tea hedges), the village's đình (ironwood hall, huge mossy roof with đầu đao, two dragons
+  facing the moon on the ridge, brick yard, a nghi môn gate of four pillars), the pagoda (ochre hall, red doors, round
+  windows, a five-tier stupa, a tam quan gate with the bell storey, frangipani) and the southern house above the river
+  (nhà lá on posts: water-coconut thatch, plank walls, a hammock on the veranda, a water jar). A banyan with the well
+  where the lanes meet, a kapok in flower at the west end; the hedge round the hamlet is bamboo broken by the trees of
+  each region (areca, banana and fruit trees, coconut in the south; never more than three bamboo in a row).
+- The experiments are untouched: every table and flag stands at height 0 on flat ground, and nothing stands on a spot
+  or a flag, in the view in front of a table or where its shadow would fall on it (RULES and blocked() in the layout).
+  PROP_SIZE gives each kind's height and reach, and the unit test measures every prop's real geometry against it, and
+  every building against its yard (the yard is flat and nothing else stands in it).
+- Kept cheap to draw (see the header of countryside.ts): props merged per cluster (a ring and a sector, so a close shot
+  culls most of them and a shadow map draws only the casters near it), one ground mesh, all the water in one mesh, two
+  shared materials, only props cast shadows, no ground under the paddies, leaves made two-sided in the geometry, static
+  matrices. The prototypes are built in slices of 12 ms with a break between (a house takes far longer than a bamboo).
+- Measured on SwiftShader, old garden against new in the same page (960x540, median of 5-9 frames):
+  - Triangles 44.4k (old 39.6k); shadow casters' triangles 27.7k (old 38.6k); a close shot of a table draws 19-37k
+    triangles (old 38-39k) and its frame is as fast (220-250 ms against 223-284 ms).
+  - The whole-garden (home) shot: about 300 ms against 170 ms. Why: the old garden was an island in the haze, 58% of
+    the frame was sky (a cheap shader); the countryside reaches the horizon, 97% of the frame is lit ground, paddies
+    and water. Tried and dropped: cutting the land beyond r 34 saves only 7%; the IBL specular lookup of the wide
+    surfaces replaced by their diffuse IBL is invisible (0.3/255 on average) but saves only 2-6%. On a real GPU this
+    is a few milliseconds; the live home garden runs only on a real GPU with 4 cores and 4 GB, and the quality only
+    drops when moving frames stay under 20 fps (quality.ts Pace).
+  - Build: 240-320 ms in about 12 slices; the longest task 51-61 ms (old 51-65 ms, one task). An experiment page
+    (exp2, `?tier=phone`, 1280x720, the built site, nothing else running, medians of 3 interleaved runs): ready after
+    4.2 s (HEAD 3.5 s), then its first still picture 7.35 s later (HEAD 7.36 s).
+- Posters made again (`node tools/poster.mjs`, 48 samples): landscape 1920 AVIF 69.8 KB (was 49.1), 1280 41.5 (29.4),
+  960 28.1 (20.0); portrait 1080 59.6 (54.1), 720 37.6 (34.0). More detail costs bytes; phones load the 720 one.
+- Checks: `npm run check` 0 errors and 0 warnings; vitest 17 files, 270 tests. `npm run verify`: see below.
+- garden.ts is shared with the work on its lights (garden-light.ts and the `fitShadows` option, another agent's,
+  uncommitted): my part there is only the countryside's import and steps in build() and the sky's renderOrder.
+- Verify and the lights work: `PW_WORKERS=4 npm run verify` on the working tree (countryside + the lights work)
+  failed in exp2's waits for a still picture (exp2-look at 1280x720, after 35 tests passed; the 6-worker run before it
+  also failed there and in exp4 at load 60). Measured as above on three builds: HEAD 7.36 s to the first still, HEAD
+  + the countryside 7.35 s, the working tree 9.85 s (+34%): the time goes to the fitted shadows that `?tier=phone`
+  turns on in a software renderer (stage-host.ts passes `fitShadows: q.tier !== 'slow'`, and its comment counts about
+  60% per frame). So the countryside was verified on its own: a worktree of HEAD with only its files, the new
+  posters and garden.ts's countryside lines: `PW_WORKERS=4 npm run verify` exit 0 (16:24-17:03, load 30-35):
+  svelte-check 0 errors 0 warnings, vitest 267 (17 files; the working tree has 3 more, the lights work's), build,
+  Playwright 6/6 under the base path and 100/100 (33.0 min), Lighthouse budgets met (home 100/100/100/100, LCP
+  0.9 s, TBT 0-3 ms, CLS 0; experiment pages Performance 94-100; home first-view JavaScript 57.0 kB gzip). Log in
+  logs/verify-countryside.log, reports in logs/lighthouse-countryside/.
+
 ## ALL TASKS DONE (session 7, 21:30): see DONE.md
 - Every task in GOAL.md is ticked. `npm run verify` exit 0 at 6d78a7b, the last commit that changes code (the later
   ones change only GOAL.md, HANDOFF.md, lessons.md and DONE.md, which no check reads); numbers under "Phase 4, final
@@ -591,6 +650,18 @@ Next: task 1.5, then 1.6 (lowpoly.ts from docs/reference/low-poly-style.js).
 Measured numbers: none yet.
 
 ## FOR THE OWNER TO REVIEW
+- The countryside (session 8, see the first section), choices and facts I assumed:
+  1. One house of each region (north, centre, south) in one village is a picture of the whole country, not a real
+     village, whose houses would all be of one region. The đình and the pagoda follow the northern style (the best
+     known: ironwood, đầu đao, nghi môn; a tam quan with a bell storey and a stupa); a southern pagoda looks different.
+  2. Seasons are mixed: the kapok (cây gạo) flowers in March, the rice is ripe in May-June or October, and harvested
+     plots and a flooded one stand beside the ripe ones. Kept for the picture.
+  3. Two dragons facing the moon (lưỡng long chầu nguyệt) on the đình's ridge are mostly a later (19th century) motif;
+     older đình carry other ornaments.
+  4. The dark plain round the village (it read as mud) became a river, as asked ("green, or blue like a river"); its
+     banks are green.
+  5. The whole-garden shot costs more than the old island in the haze (numbers in the first section). If it matters
+     more than the fields reaching the horizon, the plain can end in the haze nearer (cheaper, emptier).
 - Lighthouse CI (4.2): `npm run verify` ends with `node tools/lighthouse.mjs` (budgets in lighthouserc.json). It
   serves the build with vite preview on port 4181 and runs Lighthouse (mobile preset) three times on the home page and
   once on each experiment page, with Playwright's Chromium. Reports: logs/lighthouse/. Choices:

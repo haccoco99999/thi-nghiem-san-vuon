@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Rig, blend, fit, gardenFraming, spotFraming } from '../../src/lib/world/rig';
 import { projectBounds, shotDistance, type Rect } from '../../src/lib/world/camera';
 import type { Shot } from '../../src/lib/world/garden';
+import { shadowReach } from '../../src/lib/world/garden-light';
 
 const close = (a: Shot, b: Shot) => {
   for (let i = 0; i < 3; i++) {
@@ -27,6 +28,28 @@ describe('spotFraming', () => {
       }
     });
   }
+});
+
+describe('shadowReach', () => {
+  const dist = (s: Shot) => Math.hypot(s.pos[0] - s.target[0], s.pos[1] - s.target[1], s.pos[2] - s.target[2]);
+  it('keeps the one wide map for the whole garden, so the home page still matches its poster', () => {
+    for (const aspect of [16 / 9, 390 / 844]) expect(shadowReach(dist(fit(gardenFraming, aspect)), 0)).toBeNull();
+    expect(shadowReach(2, 3.5)).toBeNull();                     // looking at the ground between two tables
+  });
+  it("fits cascades to every experiment's opening shot, reaching past the table into the garden behind it", () => {
+    for (const n of [1, 2, 3, 4, 5, 6, 7, 8]) for (const aspect of [16 / 9, 390 / 844]) {
+      const d = dist(fit(spotFraming(n), aspect, BAR)), r = shadowReach(d, 0);
+      expect(r).not.toBeNull();
+      expect(r!).toBeGreaterThan(d + 10);
+      // three's split (the mean of the uniform and the logarithmic one, from the near plane 0.1) lies past the table
+      const split = (0.1 + (r! - 0.1) / 2 + 0.1 * Math.sqrt(r! / 0.1)) / 2;
+      expect(split).toBeGreaterThan(d + 1.2);
+    }
+  });
+  it('reaches less far in a close-up (a finer near cascade)', () => {
+    expect(shadowReach(0.5, 0)!).toBeLessThan(shadowReach(4.4, 0)!);
+    expect(shadowReach(4.4, 0)!).toBeLessThan(shadowReach(14.4, 0)!);
+  });
 });
 
 describe('blend', () => {

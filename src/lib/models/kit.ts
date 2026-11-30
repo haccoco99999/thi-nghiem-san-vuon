@@ -27,7 +27,8 @@ export function createModelKit(kits: any) {
   } as const;
 
   const mats = new Map<string, any>();
-  /** cached materials: 'solid' (the style's one material), 'glow' (lit a little from inside), 'leaf' (two-sided) */
+  /** cached materials: 'solid' (the style's one material), 'glow' (lit a little from inside), 'leaf' (two-sided),
+   *  'shiny' (glazed, plastic), 'metal' (steel: it mirrors the sky, so it reads as metal rather than grey paint) */
   const mat = (kind = 'solid') => {
     let m = mats.get(kind);
     if (m) return m;
@@ -35,6 +36,7 @@ export function createModelKit(kits: any) {
     else if (kind === 'bright') m = faceted({ glow: 0.7 });
     else if (kind === 'leaf') { m = faceted(); m.side = THREE.DoubleSide; }
     else if (kind === 'shiny') m = faceted({ roughness: 0.45 });
+    else if (kind === 'metal') { m = faceted({ roughness: 0.3 }); m.metalness = 0.85; }
     else m = faceted();
     mats.set(kind, m);
     return m;

@@ -1,5 +1,5 @@
 // Experiment 4's tray icons and the molecules' drag copies: flat shapes in the palette of the models (no emoji).
-const svg = (body: string) => `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">${body}</svg>`;
+import { roundPoly, traySvg as svg } from '$lib/ui/tray-icons';
 
 export const ICONS: Record<string, string> = {
   // the white lab rat, side-on: body, head, pink ear, nose, tail and eye
@@ -11,13 +11,13 @@ export const ICONS: Record<string, string> = {
   ),
   // a shallow tray of grain
   food: svg(
-    '<path d="M4 17h24l-2.5 7h-19z" fill="#cf8a5c" stroke="#8a5a3c" stroke-width="1.2"/>' +
+    `<path d="${roundPoly([[4, 17], [28, 17], [25.5, 24], [6.5, 24]], 1.4)}" fill="#cf8a5c" stroke="#8a5a3c" stroke-width="1.2"/>` +
     '<path d="M7 17c2-3 4-3 6-2s4-2 6-1 4-1 6 3z" fill="#d9a441"/>' +
     '<circle cx="10" cy="15.6" r="1" fill="#b07d2c"/><circle cx="15" cy="14.6" r="1" fill="#b07d2c"/><circle cx="20" cy="15.2" r="1" fill="#b07d2c"/>',
   ),
-  // a bowl of water
+  // a bowl of water (its far rim arches a little, so the rim meets the sides without a corner)
   water: svg(
-    '<path d="M5 16h22c0 6-5 10-11 10S5 22 5 16z" fill="#e7e1d6" stroke="#8a7660" stroke-width="1.2"/>' +
+    '<path d="M5 16c0 6 5 10 11 10s11-4 11-10c0-1.6-22-1.6-22 0z" fill="#e7e1d6" stroke="#8a7660" stroke-width="1.2"/>' +
     '<ellipse cx="16" cy="16" rx="10" ry="2.6" fill="#5aa9d6"/><path d="M11 15.6q2-1 4 0" stroke="#d8eef8" stroke-width="1" fill="none"/>',
   ),
   // a magnifier

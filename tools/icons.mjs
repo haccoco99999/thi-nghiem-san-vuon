@@ -44,19 +44,23 @@ function tone(hex, key, light = 1, amount = 1) {
   return toHex(h + (hash(key, 1.3) - 0.5) * 0.03 * amount, clamp(s * (1 + (hash(key, 7.7) - 0.5) * 0.22 * amount)), clamp(l * light * (1 + (hash(key, 13.1) - 0.5) * 0.15 * amount)));
 }
 
-/** A list of flat triangles: [[x, y], [x, y], [x, y], colour]. */
+/** A list of flat triangles: [[x, y], [x, y], [x, y], colour]. A triangle with no area (a leaf's point) is left out:
+ *  it would only draw a stray line with its outline. */
 function Facets() {
   const list = [];
+  const tri = (a, b, c, colour) => {
+    if (Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])) > 1) list.push([a, b, c, colour]);
+  };
   return {
     list,
-    tri(a, b, c, colour) { list.push([a, b, c, colour]); },
-    quad(a, b, c, d, colour, colour2 = colour) { list.push([a, b, c, colour], [a, c, d, colour2]); },
+    tri,
+    quad(a, b, c, d, colour, colour2 = colour) { tri(a, b, c, colour); tri(a, c, d, colour2); },
     /** a fan around a centre: an ellipse cut into n facets, lit from the left */
     disc(cx, cy, rx, ry, n, colour, seed, spread = 0.12, turn = 0) {
       const p = (i) => { const t = turn + (i / n) * Math.PI * 2; return [cx + rx * Math.cos(t), cy + ry * Math.sin(t)]; };
       for (let i = 0; i < n; i++) {
         const mid = turn + ((i + 0.5) / n) * Math.PI * 2;
-        list.push([[cx, cy], p(i), p(i + 1), tone(colour, seed + i, 1 - spread * Math.cos(mid) - spread * 0.5 * Math.sin(mid), 0.8)]);
+        tri([cx, cy], p(i), p(i + 1), tone(colour, seed + i, 1 - spread * Math.cos(mid) - spread * 0.5 * Math.sin(mid), 0.8));
       }
     },
   };
@@ -86,10 +90,10 @@ function backdrop() {
       }
     }
   }
-  f.disc(118, 112, 50, 50, 7, mix(PAL.sun, PAL.ochre, 0.22), 300, 0.05, -0.4);
-  // the meadow: a gentle hill in two bands
-  const mcols = 6;
-  const top = (i) => [(i / mcols) * S, i === 0 || i === mcols ? horizon + 6 : horizon - 6 + (hash(i, 9) - 0.5) * 22];
+  f.disc(118, 112, 50, 50, 12, mix(PAL.sun, PAL.ochre, 0.22), 300, 0.05, -0.4);
+  // the meadow: a gentle, softly rolling hill in two bands
+  const mcols = 8;
+  const top = (i) => [(i / mcols) * S, i === 0 || i === mcols ? horizon + 6 : horizon - 6 + (hash(i, 9) - 0.5) * 12];
   const mid = (i) => [(i / mcols) * S + (i > 0 && i < mcols ? (hash(i, 4) - 0.5) * 30 : 0), 452 + (hash(i, 6) - 0.5) * 16];
   const bot = (i) => [(i / mcols) * S, S];
   for (let i = 0; i < mcols; i++) {
@@ -99,35 +103,37 @@ function backdrop() {
   return f.list;
 }
 
-/** The pot and the seedling: what must stay visible (centred on the square by the caller). */
+/** The pot and the seedling: what must stay visible (centred on the square by the caller). Round things are cut into
+ *  enough facets to read as round, and the pot and the leaves vary less from facet to facet than the sky: soft cut
+ *  paper rather than sharp shards. */
 function plant() {
   const f = Facets();
   const cx = 256;
   // the pot's shadow falls to the right, away from the light
-  f.disc(cx + 34, 448, 112, 16, 8, PAL.meadow, 500, 0, 0);
-  for (let i = f.list.length - 8; i < f.list.length; i++) f.list[i][3] = tone(PAL.forest, 510 + i, 0.86, 0.4);
+  f.disc(cx + 34, 448, 112, 16, 12, PAL.meadow, 500, 0, 0);
+  for (let i = 0; i < f.list.length; i++) f.list[i][3] = tone(PAL.forest, 510 + i, 0.86, 0.4);
   const arc = (x, y, rx, ry) => (t) => [x + rx * Math.cos(t), y + ry * Math.sin(t)];
   const lit = (t) => 0.95 - 0.15 * Math.cos(t); // t = 0 faces right, t = PI faces left (towards the light)
-  const N = 8;
+  const N = 12, SOFT = 0.6;
   // body: a tapered cylinder seen a little from above
   const bodyTop = arc(cx, 330, 95, 19), bodyBot = arc(cx, 446, 68, 13);
   for (let i = 0; i < N; i++) {
     const t0 = (i / N) * Math.PI, t1 = ((i + 1) / N) * Math.PI, tm = (t0 + t1) / 2;
-    f.quad(bodyTop(t0), bodyTop(t1), bodyBot(t1), bodyBot(t0), tone(PAL.clay, 600 + i, lit(tm)), tone(PAL.clay, 620 + i, lit(tm) * 0.96));
+    f.quad(bodyTop(t0), bodyTop(t1), bodyBot(t1), bodyBot(t0), tone(PAL.clay, 600 + i, lit(tm), SOFT), tone(PAL.clay, 620 + i, lit(tm) * 0.96, SOFT));
   }
   // rim: the top seen as an ellipse (lip, inner wall, soil), then the front band
-  f.disc(cx, 292, 104, 20, 10, PAL.clay, 700, 0.04);
-  f.disc(cx, 293, 92, 15, 10, PAL.clayDark, 720, 0.06);
-  f.disc(cx, 298, 86, 11, 9, PAL.soil, 740, 0.08);
+  f.disc(cx, 292, 104, 20, 16, PAL.clay, 700, 0.04);
+  f.disc(cx, 293, 92, 15, 16, PAL.clayDark, 720, 0.06);
+  f.disc(cx, 298, 86, 11, 14, PAL.soil, 740, 0.08);
   const lipTop = arc(cx, 292, 104, 20), lipBot = arc(cx, 330, 102, 20);
   for (let i = 0; i < N; i++) {
     const t0 = (i / N) * Math.PI, t1 = ((i + 1) / N) * Math.PI, tm = (t0 + t1) / 2;
-    f.quad(lipTop(t0), lipTop(t1), lipBot(t1), lipBot(t0), tone(PAL.clay, 760 + i, lit(tm) * 1.04), tone(PAL.clay, 780 + i, lit(tm)));
+    f.quad(lipTop(t0), lipTop(t1), lipBot(t1), lipBot(t0), tone(PAL.clay, 760 + i, lit(tm) * 1.04, SOFT), tone(PAL.clay, 780 + i, lit(tm), SOFT));
   }
   // stem: a slight bow, wider at the soil, left half in the light
   const stem = (u) => [cx + 9 * Math.sin(u * Math.PI) - 2 * u, 298 - u * 128];
   const half = (u) => 8 - 2.5 * u;
-  const SEG = 5;
+  const SEG = 8;
   for (let i = 0; i < SEG; i++) {
     const [u0, u1] = [i / SEG, (i + 1) / SEG];
     const [a, b] = [stem(u0), stem(u1)];
@@ -142,7 +148,7 @@ function plant() {
     const [ux, uy] = [dx / len, dy / len];
     let [nx, ny] = [-uy, ux];
     if (ny > 0) [nx, ny] = [-nx, -ny]; // n points up
-    const STEPS = [0, 0.2, 0.45, 0.72, 1];
+    const STEPS = [0, 0.1, 0.22, 0.36, 0.5, 0.64, 0.78, 0.9, 1];
     const at = (u, side) => {
       const w = width * Math.pow(Math.sin(Math.PI * Math.min(1, u * 1.08)), 0.75) * (side === 0 ? 0 : side);
       const sag = bend * Math.sin(Math.PI * u) * len;
@@ -151,8 +157,8 @@ function plant() {
     for (let i = 0; i < STEPS.length - 1; i++) {
       const [u0, u1] = [STEPS[i], STEPS[i + 1]];
       const m0 = at(u0, 0), m1 = at(u1, 0), up0 = at(u0, 1), up1 = at(u1, 1), lo0 = at(u0, -1), lo1 = at(u1, -1);
-      f.quad(m0, up0, up1, m1, tone(PAL.leaf, seed + i, 1.1), tone(PAL.leaf, seed + 10 + i, 1.04));
-      f.quad(m0, m1, lo1, lo0, tone(PAL.forest, seed + 20 + i, 0.98), tone(PAL.forest, seed + 30 + i, 0.92));
+      f.quad(m0, up0, up1, m1, tone(PAL.leaf, seed + i, 1.1, SOFT), tone(PAL.leaf, seed + 10 + i, 1.04, SOFT));
+      f.quad(m0, m1, lo1, lo0, tone(PAL.forest, seed + 20 + i, 0.98, SOFT), tone(PAL.forest, seed + 30 + i, 0.92, SOFT));
     }
   };
   leaf([top[0] - 4, top[1] + 4], [118, 120], 40, 900, 0.06);

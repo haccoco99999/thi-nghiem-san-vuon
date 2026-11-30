@@ -184,7 +184,8 @@ export function createStageHost(o: HostOptions) {
     aspect = css.w && css.h ? css.w / css.h : 16 / 9;
     rect = freeRect();
     const { w, h } = renderSize(css.w || 640, css.h || 360, window.devicePixelRatio || 1, q);
-    const style: any = createGardenStyle(kits, { sunMap: q.sunMap, skyMap: q.skyMap });
+    // a software renderer (the slow tier) keeps the reference's shadows: the fitted ones cost it about 60 % per frame
+    const style: any = createGardenStyle(kits, { sunMap: q.sunMap, skyMap: q.skyMap, fitShadows: q.tier !== 'slow' });
     Object.assign(style.render, o.render);
     let S: any;
     try {

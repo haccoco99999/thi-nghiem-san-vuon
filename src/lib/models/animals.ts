@@ -24,17 +24,22 @@ export function createAnimals(M: ModelKit) {
       parts.push(part(M.tris([[[0.17, legL + 0.2, s * 0.03], [0.22, legL + 0.2, s * 0.07], [0.25, legL + 0.15, s * 0.085]]]), COL.skinDark, {}, {}));
       parts.push(part(M.tris([[[0.17, legL + 0.2, s * 0.03], [0.25, legL + 0.15, s * 0.085], [0.22, legL + 0.2, s * 0.07]]]), COL.skinDark, {}, {}));
       for (const x of [-0.12, 0.12]) {
-        parts.push(part(cyl(0.024, 0.02, legL + 0.04, 6), sk, { p: [x, (legL + 0.04) / 2 + 0.012, s * 0.07] }, { seed: x * 10 + s }));
-        parts.push(part(cyl(0.02, 0.022, 0.016, 6), COL.hoof, { p: [x, 0.008, s * 0.07] }));
+        // the upper leg grows out of the body, thick, and narrows to the hoof
+        parts.push(part(cyl(0.024, 0.018, legL + 0.06, 6), sk, { p: [x, (legL + 0.06) / 2 + 0.012, s * 0.07] }, { seed: x * 10 + s }));
+        parts.push(part(cyl(0.019, 0.021, 0.016, 6), COL.hoof, { p: [x, 0.008, s * 0.07] }));
       }
     }
     if (o.sex === 'sow' && !young) for (let i = 0; i < 5; i++) for (const s of [-1, 1]) parts.push(part(ball(0.007, 0), COL.skinDark, { p: [-0.1 + i * 0.05, legL + 0.012, s * 0.035] }));
-    // a grown boar, told apart from the sow at a glance: two small white tusks by the snout, a dark bristly crest
+    // a grown boar, told apart from the sow at a glance: two small white tusks by the snout, a low crest of darker
+    // bristles along the neck and back (a real boar's, not a row of spikes)
     if (o.sex === 'boar' && !young) {
       for (const s of [-1, 1]) parts.push(part(cone(0.007, 0.03, 5), '#f7f2ea', { r: [s * 0.35, 0, -0.5], p: [0.275, legL + 0.1, s * 0.034] }));
-      for (let i = 0; i < 6; i++) parts.push(part(cone(0.016, 0.045, 4), '#8a5a50', { r: [0, 0, 0.35], s: [1, 1, 0.6], p: [-0.12 + i * 0.045, legL + 0.235 - Math.abs(i - 2.5) * 0.006, 0] }, { seed: i }));
+      const crest: V3[] = [];
+      for (let k = 0; k <= 8; k++) { const x = 0.13 - k * 0.032; crest.push([x, legL + 0.106 + 0.12 * Math.sqrt(Math.max(0, 1 - (x / 0.198) ** 2)), 0]); }
+      parts.push(part(tube(crest, 0.011, 4, 16), '#b98476', {}, { amount: 0.5 }));
     }
-    const tail: V3[] = []; for (let k = 0; k <= 12; k++) { const a = k * 0.9; tail.push([-0.2 - k * 0.004, legL + 0.15 + Math.sin(a) * 0.018, Math.cos(a) * 0.018]); }
+    // the curly tail starts inside the rump, so it grows out of it rather than hanging in the air behind it
+    const tail: V3[] = []; for (let k = 0; k <= 14; k++) { const a = k * 0.9; tail.push([-0.172 - k * 0.0048, legL + 0.15 + Math.sin(a) * 0.018, Math.cos(a) * 0.018]); }
     parts.push(part(tube(tail, 0.0045, 4, 30), sk));
     const g = group(solid(parts, o.glow ? 'bright' : 'solid'));
     g.scale.setScalar(1 - young * 0.62);

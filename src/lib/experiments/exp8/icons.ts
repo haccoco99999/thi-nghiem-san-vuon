@@ -1,5 +1,5 @@
 // Experiment 8's tray icons: flat shapes in the palette of the models (no emoji).
-const svg = (body: string) => `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">${body}</svg>`;
+import { roundPoly, traySvg as svg } from '$lib/ui/tray-icons';
 
 /** a pig seen from the side, facing right: pink body, snout, ear, curly tail; the sow shows a row of teats */
 const pig = (skin: string, dark: string, sow: boolean) =>
@@ -7,7 +7,7 @@ const pig = (skin: string, dark: string, sow: boolean) =>
     `<ellipse cx="14" cy="17" rx="10" ry="6.6" fill="${skin}" stroke="#7a4a46" stroke-width="1.2"/>` +
     `<circle cx="23.5" cy="14.5" r="4.6" fill="${skin}" stroke="#7a4a46" stroke-width="1.2"/>` +
     `<rect x="26.5" y="13.2" width="3.6" height="4" rx="1.4" fill="${dark}" stroke="#7a4a46" stroke-width="1"/>` +
-    `<path d="M21 10.6l2.6-3.4 2 4.2z" fill="${dark}" stroke="#7a4a46" stroke-width="1" stroke-linejoin="round"/>` +
+    `<path d="${roundPoly([[21, 10.6], [23.6, 7.2], [25.6, 11.4]], 0.7)}" fill="${dark}" stroke="#7a4a46" stroke-width="1"/>` +
     '<circle cx="24.6" cy="13.4" r="0.9" fill="#2e2624"/>' +
     `<path d="M8 22v4M12 22.6v3.4M17 22.6v3.4M21 22v4" stroke="${dark}" stroke-width="2.4" stroke-linecap="round"/>` +
     '<path d="M4.4 15.5c-2-.6-2.4-3 -.6-3.4 1.6-.3 1.6 1.8.2 1.9" stroke="#7a4a46" stroke-width="1.1" fill="none" stroke-linecap="round"/>' +
@@ -35,8 +35,9 @@ export const ICONS: Record<string, string> = {
   sperm: svg(sperm(20, 11) + sperm(22, 21)),
   egg: svg(egg(16, 16, 8)),
   // the eight stages of the sorting (card i is md.sort.cards[i])
-  card0: svg(sperm(10, 10) + sperm(10, 21) + egg(22, 16, 5)),
-  card1: svg(egg(18, 16, 7) + sperm(10, 16) + '<circle cx="18" cy="16" r="9.8" fill="none" stroke="#f3c94f" stroke-width="1.4" stroke-dasharray="2 2"/>'),
+  card0: svg(sperm(10.6, 10) + sperm(10.6, 21) + egg(22, 16, 5)),
+  // round-capped dashes 2 long (.6 + the caps), and 16 of them fill the ring (2π × 9.8 ≈ 16 × 3.85) with no odd one
+  card1: svg(egg(18, 16, 7) + sperm(10.6, 16) + '<circle cx="18" cy="16" r="9.8" fill="none" stroke="#f3c94f" stroke-width="1.4" stroke-dasharray=".6 3.25"/>'),
   card2: svg(egg(16, 16, 8, '#f8e2c9') + '<circle cx="16" cy="16" r="10.6" fill="none" stroke="#f3c94f" stroke-width="1.6"/>'),
   card3: svg(
     '<circle cx="16" cy="16" r="10" fill="#fbeee6" stroke="#c9a7a0" stroke-width="0.9"/>' +

@@ -1,11 +1,15 @@
 // Experiment 7's tray icons: flat shapes in the palette of the models (no emoji).
-const svg = (body: string) => `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">${body}</svg>`;
+import { traySvg as svg } from '$lib/ui/tray-icons';
 
+/** one side's wings, the left: a rounded fore wing laid over a rounded hind wing (no sharp notch between them); their
+ *  inner ends go under the body */
+const WINGS =
+  '<path d="M15.4 16.2c-3.4-.4-7.6.6-8.8 3.6-1 2.6.6 4.8 3 4.6 2.8-.2 5.2-3.4 5.8-6.4z"/>' +
+  '<path d="M15.4 14.6C12.5 8 7.5 4.4 4.6 5.4 2.2 6.3 2.4 10 4.6 12.4c2.6 2.8 7 3.6 10.8 3.2z"/>';
 /** a butterfly seen from above, wings open: deep orange (the male) or pale gold with a fuller body (the female) */
 const fly = (wing: string, body: number) =>
   svg(
-    `<path d="M15 14C11 6 4 4 3 8s3 8 9 8c-6 1-8 6-5 8s7-2 8-7z" fill="${wing}" stroke="#2e2624" stroke-width="1.3" stroke-linejoin="round"/>` +
-    `<path d="M17 14c4-8 11-10 12-6s-3 8-9 8c6 1 8 6 5 8s-7-2-8-7z" fill="${wing}" stroke="#2e2624" stroke-width="1.3" stroke-linejoin="round"/>` +
+    `<g fill="${wing}" stroke="#2e2624" stroke-width="1.3">${WINGS}<g transform="matrix(-1 0 0 1 32 0)">${WINGS}</g></g>` +
     `<ellipse cx="16" cy="17" rx="${body}" ry="8" fill="#4a3a34"/>` +
     '<path d="M15.4 9.5q-1.6-4-3.6-5M16.6 9.5q1.6-4 3.6-5" stroke="#2e2624" stroke-width="1.1" fill="none" stroke-linecap="round"/>' +
     '<circle cx="6" cy="8.6" r="1.1" fill="#fff8e6"/><circle cx="26" cy="8.6" r="1.1" fill="#fff8e6"/>',
@@ -21,17 +25,17 @@ export const ICONS: Record<string, string> = {
   ),
   // a fresh green leaf with its midrib
   leaf: svg(
-    '<path d="M5 26C5 13 13 5 27 5c0 14-8 22-22 21z" fill="#8cc45a" stroke="#3f6b2a" stroke-width="1.4" stroke-linejoin="round"/>' +
+    '<path d="M5 24.7C5 13 13 5 25.5 5Q27 5 27 6.5C27 19 19 27 6.3 26.09Q5 26 5 24.7z" fill="#8cc45a" stroke="#3f6b2a" stroke-width="1.4" stroke-linejoin="round"/>' +
     '<path d="M5 26L22 10M11 20l-1-5M15 16l-1-5M12 19l5 1M16 15l5 1" stroke="#3f6b2a" stroke-width="1.2" fill="none" stroke-linecap="round"/>',
   ),
-  // a wooden ruler with its ticks
+  // a wooden ruler with its ticks (they hang from just inside the edge, so their round ends stay off the frame)
   ruler: svg(
     '<rect x="3" y="11" width="26" height="10" rx="1.5" fill="#f1e3b8" stroke="#8a6a3c" stroke-width="1.3"/>' +
-    '<path d="M6 11v4M9 11v2.5M12 11v4M15 11v2.5M18 11v4M21 11v2.5M24 11v4M27 11v2.5" stroke="#2e2624" stroke-width="1.1"/>',
+    '<path d="M6 12.4v2.6M9 12.4v1.1M12 12.4v2.6M15 12.4v1.1M18 12.4v2.6M21 12.4v1.1M24 12.4v2.6M27 12.4v1.1" stroke="#2e2624" stroke-width="1.1"/>',
   ),
   // the four stages of the sorting
   stage0: svg(
-    '<path d="M4 9c8-3 18-3 24 1-2 3-10 5-24-1z" fill="#8cc45a" stroke="#3f6b2a" stroke-width="1.2"/>' +
+    '<path d="M5.22 8.54C12 6 22 6 26.84 9.22Q28 10 27.22 11.16C26 13 18 15 5.19 9.51Q4 9 5.22 8.54z" fill="#8cc45a" stroke="#3f6b2a" stroke-width="1.2"/>' +
     '<g fill="#e9e6b9" stroke="#8a7660" stroke-width="0.9"><ellipse cx="11" cy="14.5" rx="2.2" ry="3"/><ellipse cx="16" cy="15.5" rx="2.2" ry="3"/><ellipse cx="21" cy="14.5" rx="2.2" ry="3"/><ellipse cx="13.5" cy="20" rx="2.2" ry="3"/><ellipse cx="18.5" cy="20" rx="2.2" ry="3"/></g>',
   ),
   stage1: svg(
@@ -39,8 +43,9 @@ export const ICONS: Record<string, string> = {
     '<circle cx="28.4" cy="11.6" r="0.9" fill="#1f272e"/><path d="M8 22l-1 3M15 20l-.5 3M22 19.5l.5 3" stroke="#5f7a3a" stroke-width="1.3" stroke-linecap="round"/>',
   ),
   stage2: svg(
-    '<path d="M6 4h20" stroke="#8a6a56" stroke-width="2.6" stroke-linecap="round"/><path d="M16 5v2" stroke="#f2ecd8" stroke-width="2"/>' +
-    '<path d="M16 7c4 1 5.5 6 5 12-.5 5-3 8-5 9-2-1-4.5-4-5-9-.5-6 1-11 5-12z" fill="#9cc46a" stroke="#4f6e34" stroke-width="1.2"/>' +
+    // the silk thread goes under the twig and the pupa, which hide its round ends
+    '<path d="M16 5v2" stroke="#f2ecd8" stroke-width="2"/><path d="M6 4h20" stroke="#8a6a56" stroke-width="2.6" stroke-linecap="round"/>' +
+    '<path d="M16.97 7.24C20 8 21.5 13 21 19C20.5 24 18 27 16.89 27.55Q16 28 15.11 27.55C14 27 11.5 24 11 19C10.5 13 12 8 15.03 7.24Q16 7 16.97 7.24z" fill="#9cc46a" stroke="#4f6e34" stroke-width="1.2"/>' +
     '<g fill="#e8c35a"><circle cx="13" cy="12" r="0.9"/><circle cx="16" cy="11.4" r="0.9"/><circle cx="19" cy="12" r="0.9"/></g>',
   ),
   stage3: fly('#e5843f', 1.4),

@@ -55,11 +55,16 @@ export function createRat(m: Models, seed = 3): Rat {
   const tail = solid([part(tube([[-0.17, 0.06, 0], [-0.26, 0.032, -0.03], [-0.34, 0.016, -0.085], [-0.41, 0.012, -0.16], [-0.43, 0.01, -0.24]], 0.0075, 5, 18), COL.pink, {}, { amount: 0.5 })]);
   const feet: any[] = [];
   for (const s of [-1, 1]) {
-    const front = solid([part(ball(0.013, 0), COL.pink, { s: [1.7, 0.5, 1.1] }, { amount: 0.5 })]);
-    const back = solid([part(ball(0.014, 0), COL.pink, { s: [1.9, 0.5, 1.1] }, { amount: 0.5 })]);
-    front.position.set(0.1, 0.007, s * 0.048);
-    back.position.set(-0.1, 0.007, s * 0.058);
-    feet.push(front, back);
+    // [x, z, foot radius, foot length]: the front foot, then the longer hind foot. Each foot carries its leg, in fur
+    // (the skin's material, so it fades with the skin), from the foot up into the body: without it the body seemed to
+    // hover over four loose pink pads.
+    for (const [x, z, r, len] of [[0.1, s * 0.048, 0.013, 1.7], [-0.1, s * 0.058, 0.014, 1.9]]) {
+      const pad = solid([part(ball(r, 0), COL.pink, { s: [len, 0.5, 1.1] }, { amount: 0.5 })]);
+      const leg = skinMesh([part(cyl(0.015, 0.008, 0.05, 6), COL.fur, { p: [0, 0.03, 0] }, { jit: 0.0015, seed: seed + 7 + x * 10 + s, amount: 0.4, shade: 0.35 })]);
+      const foot = group(pad, leg);
+      foot.position.set(x, 0.007, z);
+      feet.push(foot);
+    }
   }
   const body = group(bodySkin, tail);
 

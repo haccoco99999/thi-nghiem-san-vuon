@@ -190,7 +190,7 @@ export function createCommon(M: ModelKit) {
     const r = o.r ?? 0.08, level = o.level ?? 0.85;
     const b = part(lathe([[0.001, 0], [r * 0.7, 0], [r, 0.05], [r * 0.9, 0.05], [r * 0.62, 0.008], [0.001, 0.008]], 10), COL.metal, {}, { amount: 0.6 });
     const water = M.mesh(M.merge([part(cyl(r * (0.66 + 0.24 * level), r * 0.64, 0.004, 10), COL.water, { p: [0, 0.008 + 0.04 * level, 0] }, { amount: 0.4 })]), mat('glow'));
-    return group(solid([b], 'shiny'), water);
+    return group(solid([b], 'metal'), water);
   };
 
   /** O2 (two red balls) or CO2 (dark carbon between two red) */

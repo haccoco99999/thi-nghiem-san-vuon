@@ -112,12 +112,13 @@
     >
       <span class="glass" aria-hidden="true">
         {#if lens.target === 'leaf'}
-          <svg viewBox="0 0 100 100">
+          <svg viewBox="0 0 100 100" stroke-linecap="round">
             <rect width="100" height="100" fill="#5f9a46" />
             <path d="M-5 70 L105 30" stroke="#d9efb8" stroke-width="5" />
+            <!-- the side veins bow toward the leaf's tip (up and to the right) -->
             {#each [0, 1, 2, 3, 4] as i (i)}
-              <path d="M{8 + i * 21} {67 - i * 7.6} l{-6 - i} {-30}" stroke="#bfe39a" stroke-width="2.4" fill="none" />
-              <path d="M{8 + i * 21} {67 - i * 7.6} l{10 + i} {28}" stroke="#bfe39a" stroke-width="2.4" fill="none" />
+              <path d="M{8 + i * 21} {67 - i * 7.6} q{-7 - i / 2} -15 {-6 - i} -30" stroke="#bfe39a" stroke-width="2.4" fill="none" />
+              <path d="M{8 + i * 21} {67 - i * 7.6} q{1 + i / 2} 14 {10 + i} 28" stroke="#bfe39a" stroke-width="2.4" fill="none" />
             {/each}
             {#each [[22, 22], [60, 14], [44, 80], [82, 66], [14, 90]] as [cx, cy] (cx)}
               <ellipse cx={cx} cy={cy} rx="5" ry="3" fill="#3f7d3a" stroke="#d9efb8" stroke-width="1.2" />
@@ -136,14 +137,15 @@
             {/each}
           </svg>
         {:else}
-          <svg viewBox="0 0 100 100">
+          <svg viewBox="0 0 100 100" stroke-linecap="round">
             <rect width="100" height="100" fill="#7a5233" />
             {#each [[12, 14], [30, 80], [70, 20], [86, 70], [55, 90], [20, 50], [80, 42]] as [cx, cy] (cx)}
               <circle cx={cx} cy={cy} r="4" fill="#5a3a22" />
             {/each}
             <path d="M50 -5 C 48 30, 56 55, 48 105" stroke="#f1e2c0" stroke-width="7" fill="none" />
+            <!-- the root hairs curl a little upward -->
             {#each [18, 34, 50, 66, 82] as y (y)}
-              <path d="M51 {y} l-14 -6 M51 {y + 6} l15 -5" stroke="#f1e2c0" stroke-width="1.6" />
+              <path d="M51 {y} q-7 -1.5 -14 -6 M51 {y + 6} q7.5 -.5 15 -5" stroke="#f1e2c0" stroke-width="1.6" fill="none" />
             {/each}
             <circle cx="38" cy="40" r="2.6" fill="#3b8fd0" /><circle cx="64" cy="62" r="2.6" fill="#3b8fd0" />
           </svg>

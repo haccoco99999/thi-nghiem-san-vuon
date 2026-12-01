@@ -34,6 +34,40 @@ describe('low-poly tools', () => {
     expect(lp.facet(flat, () => new THREE.Color()).attributes.position.count).toBe(3);
   });
 
+  it('smooth() rounds a curved surface, keeps sharp edges, and drops collapsed triangles', () => {
+    const ball = lp.smooth(new THREE.IcosahedronGeometry(1, 3), () => new THREE.Color('#ffffff'));
+    expect(Object.keys(ball.attributes).sort()).toEqual(['aCen', 'color', 'normal', 'position']);
+    const P = ball.attributes.position, N = ball.attributes.normal;
+    for (let i = 0; i < P.count; i++) {
+      const p = new THREE.Vector3().fromBufferAttribute(P, i).normalize(), n = new THREE.Vector3().fromBufferAttribute(N, i);
+      expect(n.length()).toBeCloseTo(1, 5);
+      expect(n.dot(p)).toBeGreaterThan(0.999);                  // the normal of the sphere itself, not of the triangle
+    }
+    const box = lp.smooth(new THREE.BoxGeometry(1, 1, 1), () => new THREE.Color('#ffffff'));
+    const B = box.attributes.normal;
+    for (let i = 0; i < B.count; i++) {
+      const n = new THREE.Vector3().fromBufferAttribute(B, i);
+      expect(Math.max(Math.abs(n.x), Math.abs(n.y), Math.abs(n.z))).toBeCloseTo(1, 5);   // each side stays flat
+    }
+    const flat = new THREE.BufferGeometry();
+    flat.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0], 3));
+    expect(lp.smooth(flat, () => new THREE.Color()).attributes.position.count).toBe(3);
+  });
+
+  it('lump() is seeded, bounded by its amount, and moves corners that share a place together', () => {
+    const make = (seed: number) => lp.lump(new THREE.IcosahedronGeometry(1, 2), 0.05, seed).attributes.position;
+    const a = make(3), b = make(3), c = make(4), src = new THREE.IcosahedronGeometry(1, 2).attributes.position;
+    expect(Array.from(a.array)).toEqual(Array.from(b.array));
+    expect(Array.from(a.array)).not.toEqual(Array.from(c.array));
+    const moved = new Map<string, string>();
+    for (let i = 0; i < a.count; i++) {
+      const from = new THREE.Vector3().fromBufferAttribute(src, i), to = new THREE.Vector3().fromBufferAttribute(a, i);
+      expect(from.distanceTo(to)).toBeLessThan(0.05 * 1.6 * 1.7 * Math.sqrt(3));
+      const k = from.toArray().map((v) => v.toFixed(5)).join(), v = to.toArray().map((x) => x.toFixed(6)).join();
+      if (moved.has(k)) expect(moved.get(k)).toBe(v); else moved.set(k, v);
+    }
+  });
+
   it('scatter() + triangulate() cover every point with a Delaunay triangulation', () => {
     const pts = lp.scatter([-6, -6, 6, 6], (x: number, z: number) => 1 + Math.hypot(x, z) * 0.3, 7, 4);
     expect(pts.length).toBeGreaterThan(20);

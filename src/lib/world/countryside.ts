@@ -59,7 +59,7 @@ function groupBy<T>(list: T[], key: (t: T) => number) {
 export function createCountryside(kits: any, L: Layout) {
   const { THREE, K, lp } = kits;
   const { PAL, tone, facet, merge, faceted, mesh, scatter, triangulate } = lp;
-  const M = createModelKit(kits);
+  const M = createModelKit(kits, { distant: true });
   const { part, box, ball, cyl, cone, tube, lathe, leafGeo, tris } = M;
 
   /** a geometry rotated (droop about z, then turn about y) and moved: for leaves and tufts that point along +x */
@@ -76,7 +76,7 @@ export function createCountryside(kits: any, L: Layout) {
   };
   /** lowpoly.facet() for the static world: the same flat triangles with one tone each, written straight into typed
    *  arrays, without the facet centres (only unfolding reads them). pos: triangles as flat x, y, z */
-  const facetLean = (pos: ArrayLike<number>, paint: (c: any, n: any, i: number) => any) => {
+  const facetLean = (pos: ArrayLike<number>, paint: (c: any, n: any, i: number) => any, soft = false) => {
     const n = pos.length / 9, P = new Float32Array(n * 9), N = new Float32Array(n * 9), C = new Float32Array(n * 9);
     const c = new THREE.Vector3(), nn = new THREE.Vector3();
     let o = 0;
@@ -97,7 +97,25 @@ export function createCountryside(kits: any, L: Layout) {
       }
       o += 9;
     }
+    if (soft) soften(P, N, C, o);
     return built(P.slice(0, o), N.slice(0, o), C.slice(0, o));
+  };
+  /** rolling ground and water instead of cut paper: corners that share a place take the mean normal and the mean
+   *  colour of the triangles that meet there, so slopes and tones run into each other */
+  const soften = (P: Float32Array, N: Float32Array, C: Float32Array, n: number) => {
+    const sums = new Map<string, number[]>(), keys: string[] = [];
+    for (let i = 0; i < n; i += 3) {
+      const k = Math.round(P[i] * 200) + ',' + Math.round(P[i + 1] * 200) + ',' + Math.round(P[i + 2] * 200);
+      keys.push(k);
+      let a = sums.get(k);
+      if (!a) sums.set(k, (a = [0, 0, 0, 0, 0, 0, 0]));
+      a[0] += N[i]; a[1] += N[i + 1]; a[2] += N[i + 2]; a[3] += C[i]; a[4] += C[i + 1]; a[5] += C[i + 2]; a[6]++;
+    }
+    for (let i = 0, j = 0; i < n; i += 3, j++) {
+      const a = sums.get(keys[j])!, l = Math.hypot(a[0], a[1], a[2]) || 1;
+      N[i] = a[0] / l; N[i + 1] = a[1] / l; N[i + 2] = a[2] / l;
+      C[i] = a[3] / a[6]; C[i + 1] = a[4] / a[6]; C[i + 2] = a[5] / a[6];
+    }
   };
   /** props baked into one geometry: each one's prototype turned, scaled and moved into place, written straight into
    *  the result (no copy per prop) */
@@ -192,7 +210,7 @@ export function createCountryside(kits: any, L: Layout) {
   const ground = () => once('cq-ground', () => facetLean(groundTris().pos, (c: any) => {
     const name = L.groundColour(c.x, c.y, c.z);
     return tone(PAL[name] ?? name, c.x * 12.9898 + c.z * 78.233, 1);
-  }));
+  }, true));
 
   // ------------------------------------------------------------------------------------------ the paddies
   /** one plot: the rice (rows that catch the low sun, as a ploughed field does), its skirt down to the dikes, and the
@@ -970,7 +988,7 @@ export function createCountryside(kits: any, L: Layout) {
 
   // ------------------------------------------------------------------------------------------ the meshes
   // two material instances, shared by every mesh of the countryside (made per stage: a stage owns its materials)
-  const mats = { solid: faceted(), water: faceted({ roughness: 0.32 }) };
+  const mats = { solid: faceted({ smooth: true, roughness: 0.85, rim: 0.04 }), water: faceted({ smooth: true, roughness: 0.16, grain: 0, rim: 0 }) };
   /** a static mesh of the world: drawn in the given order, its matrix fixed */
   const make = (geo: any, mat: any, order: number, cast = false, name = '') => {
     const m = mesh(geo, mat, { cast });
@@ -992,7 +1010,7 @@ export function createCountryside(kits: any, L: Layout) {
     return facetLean(pos, (c: any, n: any, i: number) => {
       const d = i < depth.length ? depth[i] : 0.05;
       return tone(CQ.water[d < 0.07 ? 0 : d < 0.2 ? 1 : 2], c.x * 5.3 + c.z * 2.9, 0.5);
-    });
+    }, true);
   });
   /** the props of some clusters (k: which share of the clusters, of `of`) */
   const propsPart = (k: number, of: number) => clusters.filter((_, i) => i % of === k).map(([key, list]) => make(cluster(key, list), mats.solid, DRAW.props, ringOf(key) < 2, 'cq-props'));

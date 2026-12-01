@@ -1,16 +1,20 @@
 // The modelling kit shared by every model: one place for the extra colours, the cached materials and the small
-// geometry helpers. Models are built from primitives in the reference's way: jitter a little, facet, one tone per
-// triangle (lowpoly.ts), merge, one matte material. Units: the lab table is 2.6 x 1.5 with its top at y = TABLE_Y.
+// geometry helpers. Models are built from finely divided primitives, swollen a little out of true (lump), shaded
+// round with colour that drifts softly over the surface (smooth, lowpoly.ts), merged, and given a material with a
+// fine grain. Units: the lab table is 2.6 x 1.5 with its top at y = TABLE_Y.
 
 export const TABLE_Y = 0.8;
 
 export type V3 = [number, number, number];
 export type Xf = { p?: V3; r?: V3; s?: number | V3 };
-export type PartOpts = { jit?: number; seed?: number; amount?: number; shade?: number };
+export type PartOpts = { jit?: number; seed?: number; amount?: number; shade?: number; crease?: number };
 
-export function createModelKit(kits: any) {
+/** distant: for things seen only from far away (the countryside): the callers' own coarse counts and exact sizes are
+ *  kept, so the draw budget and the room the layout keeps clear still hold; only the shading is round */
+export function createModelKit(kits: any, opt: { distant?: boolean } = {}) {
+  const far = !!opt.distant;
   const { THREE, K, lp } = kits;
-  const { PAL, tone, facet, merge, faceted, mesh, jitter } = lp;
+  const { PAL, tone, facet, merge, faceted, mesh, jitter, lump, smooth, vnoise } = lp;
 
   // colours added for the experiments, each a soft one in the palette's family
   const COL = {
@@ -32,12 +36,12 @@ export function createModelKit(kits: any) {
   const mat = (kind = 'solid') => {
     let m = mats.get(kind);
     if (m) return m;
-    if (kind === 'glow') m = faceted({ glow: 0.28 });
-    else if (kind === 'bright') m = faceted({ glow: 0.7 });
-    else if (kind === 'leaf') { m = faceted(); m.side = THREE.DoubleSide; }
-    else if (kind === 'shiny') m = faceted({ roughness: 0.45 });
-    else if (kind === 'metal') { m = faceted({ roughness: 0.3 }); m.metalness = 0.85; }
-    else m = faceted();
+    if (kind === 'glow') m = faceted({ smooth: true, roughness: 0.8, glow: 0.28 });
+    else if (kind === 'bright') m = faceted({ smooth: true, roughness: 0.8, glow: 0.7 });
+    else if (kind === 'leaf') { m = faceted({ smooth: true, roughness: 0.58, grain: 0.6, rim: 0.12 }); m.side = THREE.DoubleSide; }
+    else if (kind === 'shiny') m = faceted({ smooth: true, roughness: 0.3, grain: 0.35, rim: 0 });
+    else if (kind === 'metal') { m = faceted({ smooth: true, roughness: 0.28, grain: 0.5, rim: 0 }); m.metalness = 0.85; }
+    else m = faceted({ smooth: true, roughness: 0.78 });
     mats.set(kind, m);
     return m;
   };
@@ -46,7 +50,7 @@ export function createModelKit(kits: any) {
     const key = 'ghost' + opacity;
     let m = mats.get(key);
     if (!m) {
-      m = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.6, metalness: 0, transparent: true, opacity, depthWrite: false, side: THREE.DoubleSide });
+      m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, metalness: 0, transparent: true, opacity, depthWrite: false, side: THREE.DoubleSide });
       mats.set(key, m);
     }
     return m;
@@ -56,7 +60,7 @@ export function createModelKit(kits: any) {
     const key = 'glass' + opacity + color;
     let m = mats.get(key);
     if (!m) {
-      m = new THREE.MeshStandardMaterial({ color, flatShading: true, roughness: 0.08, metalness: 0, transparent: true, opacity, depthWrite: false, side: THREE.DoubleSide });
+      m = new THREE.MeshStandardMaterial({ color, roughness: 0.08, metalness: 0, transparent: true, opacity, depthWrite: false, side: THREE.DoubleSide });
       mats.set(key, m);
     }
     return m;
@@ -69,15 +73,21 @@ export function createModelKit(kits: any) {
     if (t.p) g.translate(t.p[0], t.p[1], t.p[2]);
     return g;
   };
-  /** a faceted part: geometry + colour family (or paint(c, n) returning a colour name) + transform */
+  const bases = new Map<string, any>(), _col = new THREE.Color();
+  const base = (hex: string) => { let c = bases.get(hex); if (!c) bases.set(hex, (c = new THREE.Color(hex))); return c; };
+  /** a part: geometry + colour family (or paint(position, normal) returning a colour) + transform. The colour drifts
+   *  softly in lightness and warmth over the surface (amount), and darkens underneath (shade) */
   const part = (g: any, hex: string | ((c: any, n: any) => string), t: Xf = {}, o: PartOpts = {}) => {
-    const seed = o.seed ?? 1;
-    if (o.jit) jitter(g, o.jit, seed);
+    const seed = o.seed ?? 1, amount = o.amount ?? 1, off = (seed % 97) * 3.7;
+    if (o.jit) (far ? jitter : lump)(g, o.jit, seed);
     xf(g, t);
-    return facet(g, (c: any, n: any, i: number) => {
-      const col = tone(typeof hex === 'function' ? hex(c, n) : hex, seed * 7.1 + i * 1.37 + c.x * 31 + c.y * 17 + c.z * 13, o.amount ?? 1);
-      return o.shade ? col.multiplyScalar(1 - o.shade + o.shade * (0.75 + 0.35 * n.y)) : col;
-    });
+    return smooth(g, (c: any, n: any) => {
+      const broad = vnoise(c.x * 14 + off, c.y * 14 - off, c.z * 14 + off * 0.5) - 0.5, fine = vnoise(c.x * 55 - off, c.y * 55 + off, c.z * 55) - 0.5;
+      const l = 1 + (broad * 0.16 + fine * 0.07) * amount, w = broad * 0.05 * amount;
+      _col.copy(base(typeof hex === 'function' ? hex(c, n) : hex));
+      _col.setRGB(_col.r * l * (1 + w), _col.g * l, _col.b * l * (1 - w));
+      return o.shade ? _col.multiplyScalar(1 - o.shade + o.shade * (0.75 + 0.35 * n.y)) : _col;
+    }, o.crease);
   };
   /** one mesh from several parts */
   const solid = (parts: any[], kind = 'solid', o: { cast?: boolean } = {}) => mesh(merge(parts), mat(kind), o);
@@ -89,13 +99,16 @@ export function createModelKit(kits: any) {
     return obj;
   };
 
-  const ball = (r: number, detail = 1) => new THREE.IcosahedronGeometry(r, detail);
+  // The callers' counts are those of the low-poly sketch (a ball of 80 triangles, a cylinder of 8 sides): each is
+  // raised here to what reads as round, less for very small things.
+  const round = (seg: number, r: number) => (far || (seg <= 4 && r > 0.02) ? seg : Math.min(16, Math.max(seg, Math.round(seg * (r < 0.012 ? 1 : 1.5)))));
+  const ball = (r: number, detail = 1) => new THREE.IcosahedronGeometry(r, far || r < 0.012 ? detail : detail + 1);
   const box = (w: number, h: number, d: number) => new THREE.BoxGeometry(w, h, d);
-  const cyl = (rt: number, rb: number, h: number, seg = 8, open = false) => new THREE.CylinderGeometry(rt, rb, h, seg, 1, open);
-  const cone = (r: number, h: number, seg = 6) => new THREE.ConeGeometry(r, h, seg);
-  const tube = (pts: V3[], r: number, radial = 5, segments?: number) => K.tube(pts, r, { radial, segments: segments ?? Math.max(6, pts.length * 3) });
+  const cyl = (rt: number, rb: number, h: number, seg = 8, open = false) => new THREE.CylinderGeometry(rt, rb, h, round(seg, Math.max(rt, rb)), 1, open);
+  const cone = (r: number, h: number, seg = 6) => new THREE.ConeGeometry(r, h, round(seg, r));
+  const tube = (pts: V3[], r: number, radial = 5, segments?: number) => K.tube(pts, r, far ? { radial, segments: segments ?? Math.max(6, pts.length * 3) } : { radial: Math.max(radial, r < 0.006 ? 5 : 7), segments: segments ?? Math.max(6, pts.length * 3) });
   const lathe = (profile: [number, number][], seg = 9, phiStart = 0, phiLength = Math.PI * 2) =>
-    new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(r, y)), seg, phiStart, phiLength);
+    new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(r, y)), Math.round(round(seg, 1) * Math.min(1, phiLength / (Math.PI * 2) + 0.25)), phiStart, phiLength);
   /** a flat polygon from 2D points (x, y), lying in the XY plane, optionally extruded */
   const poly = (pts: [number, number][], depth = 0) => {
     const s = new THREE.Shape(); s.moveTo(pts[0][0], pts[0][1]); for (const p of pts.slice(1)) s.lineTo(p[0], p[1]); s.closePath();

@@ -157,7 +157,7 @@ const chick3 = (m: Models, o: { pose?: 'stand' | 'pant' | 'lie'; pale?: number; 
   const c = chickModel(m, o.seed ?? 1, !!o.pale), lie = o.pose === 'lie' ? 1 : 0, pant = o.pose === 'pant' ? 1 : 0;
   c.body.position.y = CHICK.bodyY - 0.03 * lie;
   c.body.rotation.x = 0.22 * lie;
-  c.legs.visible = !lie;
+  for (const leg of c.legs) leg.visible = !lie;
   c.head.position.set(CHICK.neck[0] + 0.035 * lie, CHICK.neck[1] - 0.09 * lie, 0);
   c.head.rotation.z = -0.35 * lie;
   c.jaw.rotation.z = -0.45 * pant;

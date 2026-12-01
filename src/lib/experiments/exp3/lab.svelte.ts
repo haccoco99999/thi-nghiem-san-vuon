@@ -344,7 +344,12 @@ export class Exp3Lab extends Lab {
   /** the chicks walk round their cages, breathe and blink for a while after each change (scene.ts: LIVELY), then
    *  rest, so the stage can sleep (none of it under reduced motion) */
   protected override ambient(t: number) {
-    return (this.s.chicks.A || this.s.chicks.B) && t < livelyUntil(this.tl.events, t);
+    return t < livelyUntil(this.tl.events, t) && !!(this.tl.last('chickA', t) || this.tl.last('chickB', t));
+  }
+  override motion(t: number) {
+    const m = super.motion(t);
+    // Chicks and weather must not be averaged into a still. Once the props have landed, their shadows are static.
+    return m === 'ambient' || (m === 'active' && this.tl.last('days', this.tl.at(t))) ? 'unshadowed' : m;
   }
   protected restart() {
     this.s = L.initialState();

@@ -6,6 +6,7 @@
 // (and again at a reset) and hidden; show(t) sets the picture for experiment time t from the event log only, so it
 // can be called any number of times per frame.
 import { createModels, TABLE_Y, type Models } from '$lib/models';
+import type { Kits } from '$lib/kit';
 import { SPOTS } from '$lib/world/garden';
 import { progress, type Timeline } from '$lib/core/clock';
 import { reducedMotion } from '$lib/core/motion';
@@ -33,50 +34,46 @@ const COLOURS: Record<CageN, string> = { 1: '#3f7d62', 2: '#e08a4f' };
 
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
+const smooth = (x: number) => { const k = clamp(x); return k * k * (3 - 2 * k); };
 const easeOut = (k: number) => 1 - (1 - k) ** 3;
 const easeInOut = (k: number) => (k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2);
 /** a fall with one small bounce: 1 up high, 0 down */
 export const fall = (k: number) => (k < AT.land ? 1 - (k / AT.land) ** 2 : 0.06 * Math.sin(((k - AT.land) / (1 - AT.land)) * Math.PI));
-/** the shortest turn from angle a to b, k of the way */
-const turn = (a: number, b: number, k: number) => {
-  let d = (b - a) % (2 * Math.PI);
-  if (d > Math.PI) d -= 2 * Math.PI;
-  if (d < -Math.PI) d += 2 * Math.PI;
-  return a + d * k;
-};
 /** facing the direction (dx, dz): a chick model looks along +x */
 const yawOf = (dx: number, dz: number) => Math.atan2(-dz, dx);
 
 /** a chick's round in its cage: from home to the food tray (pecking), home, to the bowl (drinking), home */
 type Act = 'look' | 'eat' | 'drink';
 const HOME: [number, number] = [0.02, 0.07];
-const ROUND: { to: [number, number]; walk: number; dwell: number; act: Act; face: number }[] = [
-  { to: HOME, walk: 0, dwell: 1.4, act: 'look', face: -0.5 },
-  { to: [-0.09, -0.05], walk: 1.1, dwell: 2.0, act: 'eat', face: yawOf(-0.13, -0.11) },
-  { to: HOME, walk: 1.1, dwell: 0.8, act: 'look', face: -0.2 },
-  { to: [0.13, -0.07], walk: 1.1, dwell: 1.8, act: 'drink', face: yawOf(0.11, -0.1) },
-  { to: HOME, walk: 1.0, dwell: 0, act: 'look', face: -0.5 },
+const STOPS: { pos: [number, number]; dwell: number; walk: number; act: Act; face: number }[] = [
+  { pos: HOME, dwell: 1.4, walk: 1.1, act: 'look', face: -0.5 },
+  { pos: [-0.09, -0.05], dwell: 2.0, walk: 1.1, act: 'eat', face: yawOf(-0.13, -0.11) },
+  { pos: HOME, dwell: 0.8, walk: 1.1, act: 'look', face: -0.2 },
+  { pos: [0.13, -0.07], dwell: 1.8, walk: 1.0, act: 'drink', face: yawOf(0.11, -0.1) },
 ];
+const ROUND = STOPS.map((s, i) => {
+  const next = STOPS[(i + 1) % STOPS.length], dx = next.pos[0] - s.pos[0], dz = next.pos[1] - s.pos[1];
+  return { ...s, next, dir: yawOf(dx, dz), stride: Math.hypot(dx, dz) / 2 };
+});
 const ROUND_T = ROUND.reduce((s, r) => s + r.walk + r.dwell, 0);
-type Where = { x: number; z: number; yaw: number; act: Act | null; k: number; walking: boolean };
+type Where = { x: number; z: number; yaw: number; act: Act | null; k: number; attention: number; phase: number; stride: number; gait: number };
 /** where a chick is on its round at time u (seconds since it landed) */
 export function roundAt(u: number): Where {
-  let r = ((u % ROUND_T) + ROUND_T) % ROUND_T, from = ROUND[ROUND.length - 1];
-  for (const s of ROUND) {
-    if (r < s.walk) {
-      const k = r / s.walk, e = easeInOut(k), dir = yawOf(s.to[0] - from.to[0], s.to[1] - from.to[1]);
-      const yaw = k < 0.2 ? turn(from.face, dir, k / 0.2) : dir;
-      return { x: lerp(from.to[0], s.to[0], e), z: lerp(from.to[1], s.to[1], e), yaw, act: null, k, walking: true };
-    }
-    r -= s.walk;
-    if (r < s.dwell) {
-      const dir = s.walk ? yawOf(s.to[0] - from.to[0], s.to[1] - from.to[1]) : from.face;
-      return { x: s.to[0], z: s.to[1], yaw: turn(dir, s.face, clamp(r / 0.3)), act: s.act, k: r / s.dwell, walking: false };
-    }
-    r -= s.dwell;
-    from = s;
+  let r = ((u % ROUND_T) + ROUND_T) % ROUND_T, i = 0;
+  while (i < ROUND.length - 1 && r >= ROUND[i].dwell + ROUND[i].walk) {
+    r -= ROUND[i].dwell + ROUND[i].walk;
+    i++;
   }
-  return { x: HOME[0], z: HOME[1], yaw: -0.5, act: 'look', k: 0, walking: false };
+  const s = ROUND[i];
+  if (r < s.dwell) {
+    const prep = Math.min(0.82, s.dwell * 0.8), pivot = smooth(1 - (s.dwell - r) / prep);
+    return { x: s.pos[0], z: s.pos[1], yaw: lerp(s.face, s.dir, pivot), act: s.act, k: r / s.dwell,
+      attention: smooth(r / 0.18) * (1 - pivot), phase: pivot, stride: 0.025, gait: 0.55 * Math.sin(Math.PI * pivot) ** 2 };
+  }
+  const k = clamp((r - s.dwell) / s.walk), e = smooth(k);
+  return { x: lerp(s.pos[0], s.next.pos[0], e), z: lerp(s.pos[1], s.next.pos[1], e),
+    yaw: lerp(s.dir, s.next.face, smooth((k - 0.5) * 2)), act: null, k, attention: 0,
+    phase: 2 * e, stride: s.stride, gait: smooth(k / 0.18) * smooth((1 - k) / 0.18) };
 }
 
 /** the weight a healthy chick reaches in seven days (cage 1's: 75 g), worked out once */
@@ -99,20 +96,26 @@ export function livelyUntil(events: readonly Span[], t: number) {
   for (const e of events) if (e.t0 <= t) end = Math.max(end, e.t0 + e.dur + LIVELY);
   return end;
 }
-/** the clock of the lively motion: it runs only while the scene is lively and stands between, so the chicks go on
- *  from where they stopped (no jump when something happens again) */
-export function livelyClock(events: readonly Span[], t: number) {
-  const spans = events.filter((e) => e.t0 <= t).map((e) => [e.t0, e.t0 + e.dur + LIVELY]).sort((a, b) => a[0] - b[0]);
-  let total = 0, a = -Infinity, b = -Infinity;
-  for (const [s, e] of spans) {
-    if (s > b) {
-      if (b > a) total += Math.min(b, t) - a;
-      a = s;
-      b = e;
-    } else b = Math.max(b, e);
+/** Active seconds since `since`. Exp3 queues its events in start order, so overlapping windows need one scan. */
+export function livelyClock(events: readonly Span[], t: number, since = 0) {
+  let total = 0, end = since;
+  for (const e of events) {
+    if (e.t0 >= t) break;
+    const stop = Math.min(t, e.t0 + e.dur + LIVELY);
+    if (stop > end) { total += stop - Math.max(end, e.t0); end = stop; }
   }
-  if (b > a) total += Math.min(b, t) - a;
   return total;
+}
+
+/** Settle both feet before the stage sleeps; a new event wakes them without a pop. */
+function livelyStrength(events: readonly Span[], t: number) {
+  let strength = 0;
+  for (const e of events) {
+    if (e.t0 > t) break;
+    strength = Math.max(strength, smooth((t - e.t0) / 0.3) * smooth((e.t0 + e.dur + LIVELY - t) / 0.45));
+    if (strength === 1) break;
+  }
+  return strength;
 }
 
 /** how cage 2's air looks (envAt of a day, or a first breath of mist while the lid is on): the glass's opacity, how
@@ -139,7 +142,7 @@ export class Scene3 {
   readonly group: any;
   private m: Models;
   private cages = {} as Record<CageN, CageParts>;
-  private chicks = {} as Record<Who, Chick>;
+  readonly chicks: Readonly<Record<Who, Chick>>;
   /** cage 2's weather: drops on the glass (three sets, more as the mist thickens), drips, the dark, warm or cool air */
   private drops: any[] = [];
   private drips: any[] = [];
@@ -151,9 +154,8 @@ export class Scene3 {
   private paleColour: any;
   private fogColour: any;
   private duskColour: any;
-  private lively = false;
 
-  constructor(kits: any) {
+  constructor(kits: Kits) {
     const m = (this.m = createModels(kits));
     const { M, common } = m;
     const g = (this.group = M.group());
@@ -195,11 +197,14 @@ export class Scene3 {
       c2.add(o);
     }
 
-    this.chicks.A = chickModel(m, 1, false);
-    this.chicks.B = chickModel(m, 3, true);
+    this.chicks = { A: chickModel(m, 1, false), B: chickModel(m, 3, true) };
     this.cages[1].group.add(this.chicks.A.root);
     c2.add(this.chicks.B.root);
-    for (const w of ['A', 'B'] as Who[]) this.chicks[w].root.visible = false;
+    for (const c of Object.values(this.chicks)) {
+      c.root.visible = false;
+      c.root.traverse(o => { o.castShadow = false; });
+      c.shadow.visible = true;
+    }
     this.paleColour = new M.THREE.Color();
     this.fogColour = new M.THREE.Color('#f4f7f8');
     this.duskColour = new M.THREE.Color('#2b3641');
@@ -210,8 +215,7 @@ export class Scene3 {
     const still = reducedMotion();
     // the clock of the lively motion (walking, breathing, drips …): it stands while nothing happens
     const u = still ? 0 : livelyClock(tl.events, t);
-    // resting (the picture is about to stand still): the eyes open, not caught in a blink
-    this.lively = !still && t < livelyUntil(tl.events, t);
+    const strength = still ? 0 : livelyStrength(tl.events, t);
     // the cages drop onto the table with a small bounce
     for (const n of [1, 2] as CageN[]) {
       const ev = tl.last('cage' + n, t), c = this.cages[n].group;
@@ -291,8 +295,8 @@ export class Scene3 {
       const k = progress(ev, t), landed = ev.t0 + ev.dur;
       const p = w === 'B' && run && out ? (L.profileAt(out, day) as unknown as Profile) : healthy;
       const weight = w === 'A' ? weightAt(null, day) : run && out ? weightAt(out, day) : L.START_WEIGHT;
-      const round = still ? 0 : Math.max(0, u - livelyClock(tl.events, landed));
-      this.pose(c, p, round, u, still, sizeOf(weight), k < 1 ? fall(k) : 0);
+      const round = still ? 0 : livelyClock(tl.events, t, landed);
+      this.pose(c, p, round, round + (w === 'B' ? 0.71 : 0), strength, sizeOf(weight), k);
       if (w === 'B') this.pale(c, p.pale);
     }
   }
@@ -312,55 +316,67 @@ export class Scene3 {
     c.feather.emissive.copy(this.paleColour);
   }
 
-  /** a chick at time u of its round (t: the clock for breathing and the like; still: reduced motion), as profile p
-   *  says; hop 0..1 above the floor while it comes in */
-  private pose(c: Chick, p: Profile, u: number, t: number, still: boolean, size: number, hop: number) {
+  /** u drives the route; t offsets the two birds' breathing and glances without changing their landing times. */
+  private pose(c: Chick, p: Profile, u: number, t: number, strength: number, size: number, arrival: number) {
     const lie = clamp(p.lie), up = 1 - lie, act = clamp(p.activity) * up;
     const at = roundAt(u);
+    const hop = 1 - clamp(arrival / AT.land) ** 2;
+    const cushion = Math.sin(Math.PI * clamp((arrival - AT.land) / (1 - AT.land)));
     // the round: as far from home as it is active
     const x = lerp(HOME[0], at.x, act), z = lerp(HOME[1], at.z, act);
-    const shiver = still ? 0 : p.shiver * up * Math.sin(t * 57) * 0.005;
-    const bob = at.walking && !still ? Math.abs(Math.sin(u * 13)) * 0.008 * act : 0;
-    c.root.position.set(x + shiver, CAGE.floor + 0.45 * hop + bob, z);
-    c.root.rotation.y = hop > 0 ? -0.5 : lerp(-0.5, at.yaw, Math.max(act, 0.15));
+    const gait = at.gait * act * strength, wave = Math.sin(at.phase * 2 * Math.PI);
+    const bob = 0.004 * gait * wave ** 2, shiver = strength * p.shiver * up * Math.sin(t * 27);
+    c.root.position.set(x, CAGE.floor + 0.45 * hop, z);
+    c.root.rotation.y = lerp(STOPS[0].face, at.yaw, up);
     c.root.scale.setScalar(size);
+    c.shadow.position.y = 0.001 - 0.45 * hop / size;
+    c.shadow.material.opacity = 0.32 * (1 - hop);
 
     // breathing (fast and deep when panting), fluffed feathers, crouching when cold, resting on the floor when lying
-    const rate = 3.5 + 11 * p.pant, breath = still ? 0 : Math.sin(t * rate) * (0.012 + 0.03 * p.pant);
+    const breath = strength * up * lerp(0.012 * Math.sin(t * 3.5), 0.036 * Math.sin(t * 12), p.pant);
     const fl = 0.16 * p.fluff;
     c.body.scale.set(1 + fl + breath * 0.5, 1 + fl * 0.8 + breath, 1 + fl * 1.1 + breath * 0.5);
-    c.body.position.y = CHICK.bodyY - 0.014 * p.huddle * up - 0.03 * lie;
-    c.body.rotation.x = 0.22 * lie;
-    c.legs.scale.y = Math.max(0.05, 1 - 0.55 * p.huddle - 0.95 * lie);
-    c.legs.visible = lie < 0.85;
+    c.body.position.y = CHICK.bodyY + bob - 0.014 * (cushion + p.huddle * up) - 0.03 * lie;
+    c.body.rotation.x = 0.22 * lie + 0.05 * gait * wave + 0.032 * shiver;
+    for (let i = 0; i < c.legs.length; i++) {
+      const leg = c.legs[i], phase = (at.phase + 0.25 + i * 0.5) % 1;
+      // In stance the foot travels back exactly as far as the body travels forward. Only the returning foot lifts.
+      const swing = smooth(phase * 2), lift = phase < 0.5 ? Math.sin(phase * 2 * Math.PI) ** 2 : 0;
+      leg.position.x = gait * at.stride * (swing - phase - 0.25) / size;
+      leg.position.y = gait * 0.014 * lift;
+      leg.rotation.z = gait * 0.16 * lift;
+      leg.scale.y = Math.max(0.05, 1 - 0.28 * cushion - 0.55 * p.huddle - 0.95 * lie);
+      leg.visible = lie < 0.85;
+    }
 
     // the head: pecking at the tray (or at the empty floor when looking for food), dipping into the bowl, stretched
     // up for air, tucked in when cold, drooping when weak, down on the floor when lying
-    const eat = at.act === 'eat' ? Math.max(0, Math.sin(at.k * Math.PI * 7)) ** 2 : 0;
-    const drink = at.act === 'drink' ? Math.sin(Math.min(1, at.k * 1.6) * Math.PI) : 0;
-    const search = still ? 0 : p.seekFood * Math.max(0, Math.sin(t * 6.5)) ** 4;
+    const engage = at.attention * strength;
+    const eat = at.act === 'eat' ? engage * Math.max(0, Math.sin(at.k * Math.PI * 7)) ** 2 : 0;
+    const drink = at.act === 'drink' ? engage * Math.sin(Math.min(1, at.k * 1.6) * Math.PI) ** 2 : 0;
+    const search = strength * p.seekFood * Math.max(0, Math.sin(t * 6.5)) ** 4;
     const dip = clamp((eat + search) * up * Math.max(act, 0.4));
     const sip = drink * up * act;
     const neck = p.neck * up;
     c.head.position.set(
-      CHICK.neck[0] + 0.015 * neck - 0.012 * p.huddle + 0.03 * dip + 0.02 * sip + 0.035 * lie,
-      CHICK.neck[1] + 0.03 * neck - 0.028 * p.huddle * up - 0.07 * dip - 0.055 * sip - 0.09 * lie,
+      CHICK.neck[0] + 0.005 * gait * wave + 0.015 * neck - 0.012 * p.huddle + 0.03 * dip + 0.02 * sip + 0.035 * lie,
+      CHICK.neck[1] + bob * 0.4 - 0.01 * cushion + 0.03 * neck - 0.028 * p.huddle * up - 0.07 * dip - 0.055 * sip - 0.09 * lie,
       0,
     );
     c.head.rotation.z = 0.35 * neck - 0.3 * p.weak * up - 1.0 * dip - 0.6 * sip - 0.35 * lie;
     // looking round: more often when it calls for water
-    const look = still ? 0 : (at.act === 'look' ? 0.45 : 0) + 0.5 * p.seekWater;
+    const look = (at.act === 'look' ? 0.45 * engage : 0) + strength * 0.5 * p.seekWater;
     c.head.rotation.y = look * up * Math.sin(t * 1.9) * act;
     // the beak: open and fluttering when panting, opening in bursts when chirping
-    const pant = p.pant * up * (0.4 + (still ? 0 : 0.15 * Math.sin(t * 17)));
-    const call = still ? 0 : p.chirp * up * (Math.sin(t * 1.4) > 0.2 ? Math.max(0, Math.sin(t * 14)) : 0) * 0.5;
+    const pant = p.pant * up * (0.4 + strength * 0.12 * Math.sin(t * 12));
+    const call = strength * p.chirp * up * smooth(Math.sin(t * 1.4)) * Math.max(0, Math.sin(t * 14)) * 0.5;
     c.jaw.rotation.z = -Math.max(pant, call);
     // the wings: spread out in the heat (beating a little), held tight in the cold
-    const spread = 0.06 + 0.9 * p.wings * up + (still ? 0 : 0.06 * p.wings * up * Math.sin(t * 5));
+    const spread = 0.06 + p.wings * up * (0.9 + strength * 0.06 * Math.sin(t * 5));
     c.wings[0].rotation.x = spread;
     c.wings[1].rotation.x = -spread;
     // the eyes: a blink now and then, half shut when sleepy, shut when lying
-    const blink = still || !this.lively ? 1 : (t * 0.37) % 1 < 0.035 ? 0.15 : 1;
+    const blink = 1 - 0.85 * strength * smooth(1 - Math.abs((t % 2.8) - 2.1) / 0.09);
     c.eyes.scale.y = Math.max(0.12, (1 - 0.7 * p.sleepy) * blink);
     c.eyes.visible = lie < 0.5;
     c.shut.visible = lie >= 0.5;

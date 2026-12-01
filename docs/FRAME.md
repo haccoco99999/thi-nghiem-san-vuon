@@ -98,6 +98,9 @@ Moves last MOVE.glide = 1.1 s; the slow tier and reduced motion fade instead.
 - Scene1 in exp1/scene.ts shows the pattern: a class that builds the models in its constructor (hidden things
   included), and `show(t, tl)` that only sets positions, visibility, colours and morphs.
 - Molecules, beads and flows are cheap instanced or merged meshes; keep draw calls low (CHECKS: frame-rate budgets).
+- Exp3 draws the chicks' steps as foreground motion with moving contact shadows. Its `unshadowed` motion mode draws
+  one fresh frame, reusing the garden's shadow maps; placing a cage, lamp or lid still updates those maps. The stage
+  refines a still only after the chicks settle or the experiment is paused.
 - Words in 3D: `M.label(num, word, {height, side, scale})` (a small paper flag, as on exp1's pots) and `M.card(word,
   {num, w, d})` (a paper card lying on the table); or HTML in your Overlay (labels that must stay readable at every
   size, such as "CHẤT CẶN BÃ"). Textures made at run time must be freed with the group (the leftover check counts them).

@@ -377,8 +377,9 @@ export function createStageHost(o: HostOptions) {
     raf = 0; last = 0;
   }
   function motionAt(t: number): Motion {
-    const a = L?.handles.motion(t) ?? 'none', b = o.motion?.(t) ?? 'none';
-    return a === 'active' || b === 'active' ? 'active' : a === 'ambient' || b === 'ambient' ? 'ambient' : 'none';
+    const a: Motion = L?.handles.motion(t) ?? 'none', b = o.motion?.(t) ?? 'none';
+    if (a === 'none') return b;
+    return b === 'none' || a === b ? a : 'active';
   }
   function frame(ts: number) {
     raf = 0;
@@ -390,11 +391,11 @@ export function createStageHost(o: HostOptions) {
     last = ts;
     const t = now(), m = motionAt(t), gl = live.S.renderer, ref = live.refiner;
     try {
-      const moving = rig.moving(t) || m === 'active' || (m === 'ambient' && q.refine === 0);
+      const moving = rig.moving(t) || m === 'active' || m === 'unshadowed' || (m === 'ambient' && q.refine === 0);
       if (dirty || moving) {
-        // a plain frame; the shadows are drawn again only when the world (not just the camera) moved
-        const world = sceneDirty || m !== 'none';
-        if (world || !ref.shadowsCentred) gl.shadowMap.needsUpdate = true;
+        // Cache a caster's final resting transform before reusing its map for unshadowed motion.
+        const world = sceneDirty || m === 'active' || m === 'ambient';
+        if (world || (m === 'unshadowed' && settle === 2) || !ref.shadowsCentred) gl.shadowMap.needsUpdate = true;
         ref.shadowsCentred = true;
         live.S.seek(t, 1);
         sent(live);

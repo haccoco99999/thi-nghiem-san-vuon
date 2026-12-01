@@ -2,14 +2,16 @@
 // for, every message the screen can meet resolves to a text of APPENDIX B, the progress bar follows the logic, the
 // words chosen for an outcome, how an outcome looks (cage 2's air, the chicks' weights and calls), the bounded lively
 // motion, and the tray's own icons (no emoji anywhere).
-import { describe, it, expect } from 'vitest';
+import { beforeAll, describe, it, expect, vi } from 'vitest';
 import * as L from '../../src/lib/logic/exp3.js';
 import TEXT from '../../src/lib/content/exp3';
 import { resolveMsg } from '../../src/lib/core/messages';
 import { SFX } from '../../src/lib/core/sfx';
 import { TABLE_Y } from '../../src/lib/models';
-import { BENCH, ITEMS, TOOLS, TOOL_OK, callOf, cageBox, dayCues } from '../../src/lib/experiments/exp3/lab.svelte';
-import { AT, CAGE_X, DAYS, DUR, LIVELY, airLook, fall, livelyClock, livelyUntil, roundAt, sizeOf, weightAt } from '../../src/lib/experiments/exp3/scene';
+import { Timeline } from '../../src/lib/core/clock';
+import { loadKits } from '../../src/lib/kit';
+import { BENCH, Exp3Lab, ITEMS, TOOLS, TOOL_OK, callOf, cageBox, dayCues } from '../../src/lib/experiments/exp3/lab.svelte';
+import { AT, CAGE_X, DAYS, DUR, LIVELY, Scene3, airLook, fall, livelyClock, livelyUntil, roundAt, sizeOf, weightAt } from '../../src/lib/experiments/exp3/scene';
 import { comboText, grams, joinNames, missingLine, missingNames, resultText, tempText, weightText } from '../../src/lib/experiments/exp3/texts';
 import { FACTOR_ICONS, ICONS } from '../../src/lib/experiments/exp3/icons';
 import { SOUNDS } from '../../src/lib/experiments/exp3/sounds';
@@ -252,6 +254,15 @@ describe('exp3: how an outcome looks', () => {
       prev = w;
     }
   });
+  it('turns continuously, including on the frame where a new lap begins', () => {
+    let prev = roundAt(0), peak = 0;
+    for (let frame = 1; frame <= 1800; frame++) {
+      const next = roundAt(frame / 60), delta = next.yaw - prev.yaw;
+      peak = Math.max(peak, Math.abs(Math.atan2(Math.sin(delta), Math.cos(delta))));
+      prev = next;
+    }
+    expect(peak * 180 / Math.PI).toBeLessThan(7);
+  });
 });
 
 describe('exp3: the lively motion ends, so the stage can sleep', () => {
@@ -272,6 +283,63 @@ describe('exp3: the lively motion ends, so the stage can sleep', () => {
     // overlapping windows count once
     expect(livelyClock([ev(0, 1), ev(2, 1)], 100)).toBe(3 + LIVELY);
     for (let t = 0; t < 50; t += 0.25) expect(livelyClock(evs, t + 0.25) - livelyClock(evs, t)).toBeLessThanOrEqual(0.25 + 1e-9);
+  });
+  it('uses plain moving frames for the chicks but still updates shadows for a moving prop', () => {
+    const lab = new Exp3Lab();
+    lab.tl.add('chickA', {}, DUR.chick);
+    expect(lab.motion(1)).toBe('unshadowed');
+    expect(lab.motion(1 + LIVELY)).toBe('none');
+    lab.tl.add('lamp', {}, DUR.lamp, 10);
+    lab.tl.add('days', {}, DUR.day * DAYS, 12);
+    expect(lab.motion(10.5)).toBe('active');
+    expect(lab.motion(13)).toBe('unshadowed');
+    lab.tl.pause();
+    expect(lab.motion(13)).toBe('none');
+  });
+});
+
+describe('exp3: the animated chick rig', () => {
+  let scene: Scene3;
+  beforeAll(async () => {
+    // The classic sound kit registers on window, even though no canvas or audio device is needed for posing.
+    vi.stubGlobal('window', globalThis);
+    try { scene = new Scene3(await loadKits()); } finally { vi.unstubAllGlobals(); }
+  });
+  const timeline = () => {
+    const tl = new Timeline(() => 0);
+    tl.add('cage1', {}, DUR.cage);
+    tl.add('chickA', {}, DUR.chick, DUR.cage);
+    return tl;
+  };
+  it('lands once on the peep, then alternates feet without lifting the whole bird off the bedding', () => {
+    const tl = timeline(), c = scene.chicks.A, feetUp = [false, false];
+    scene.show(DUR.cage, tl);
+    expect(c.root.position.y).toBeGreaterThan(CAGE.floor);
+    for (let f = 0; f <= 240; f++) {
+      scene.show(DUR.cage + AT.land * DUR.chick + f / 60, tl);
+      expect(c.root.position.y).toBeCloseTo(CAGE.floor, 8);
+      expect(Math.min(...c.legs.map(l => l.position.y))).toBeCloseTo(0, 8);
+      c.legs.forEach((l, i) => { if (l.position.y > 0.005) feetUp[i] = true; });
+    }
+    expect(feetUp).toEqual([true, true]);
+  });
+  it('seeks to the same pose out of order, and rests with both feet planted across an idle gap', () => {
+    const tl = timeline(), c = scene.chicks.A;
+    const pose = (t: number) => {
+      scene.show(t, tl);
+      return [...c.root.position.toArray(), c.root.rotation.y, c.head.rotation.y, c.body.position.y,
+        ...c.legs.flatMap(l => [l.position.x, l.position.y])];
+    };
+    const midStep = DUR.cage + DUR.chick + 1.95, before = pose(midStep), asleep = pose(20);
+    expect(c.legs.map(l => l.position.y)).toEqual([0, 0]);
+    tl.add('food', {}, DUR.food, 25);
+    expect(pose(25)).toEqual(asleep);
+    expect(pose(midStep)).toEqual(before);
+    vi.stubGlobal('matchMedia', () => ({ matches: true }));
+    try {
+      expect(pose(midStep)).toEqual(pose(midStep + 1));
+      expect(c.legs.map(l => l.position.y)).toEqual([0, 0]);
+    } finally { vi.unstubAllGlobals(); }
   });
 });
 

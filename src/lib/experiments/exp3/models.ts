@@ -3,6 +3,7 @@
 // profile; the cage split into its frame, its clear walls, a misted copy of the walls, drops of condensation and the
 // lid, so the scene can fog cage 2 day by day and lift its lid off; the lamp with its beam; the dark of a cage
 // without light; frost and warm air. Each is a function of its look, never of time (scene.ts moves them).
+import type { BufferGeometry, CircleGeometry, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial } from 'three';
 import type { Models } from '$lib/models';
 import type { V3 } from '$lib/models/kit';
 
@@ -10,27 +11,28 @@ export const CAGE = { w: 0.8, d: 0.62, h: 0.5, floor: 0.03 } as const;
 
 /** a chick facing +x, standing on y = 0, in parts the scene moves */
 export type Chick = {
-  root: any;
+  root: Group;
   /** the body (with the wings): its centre is the pivot (fluffing, breathing, lying) */
-  body: any;
+  body: Group;
   /** the head, its pivot at the neck: pecking, stretching, drooping */
-  head: any;
+  head: Group;
   /** the lower half of the beak, its pivot at the corner of the mouth: panting, chirping */
-  jaw: any;
-  wings: [any, any];
-  legs: any;
-  eyes: any;
-  shut: any;
+  jaw: Group;
+  wings: [Group, Group];
+  legs: [Mesh, Mesh];
+  eyes: Mesh;
+  shut: Mesh;
+  shadow: Mesh<CircleGeometry, MeshBasicMaterial>;
   /** the material of its feathers (the scene makes it paler) */
-  feather: any;
+  feather: MeshStandardMaterial;
 };
 export const CHICK = { bodyY: 0.085, neck: [0.05, 0.135, 0] as V3 };
 
 /** own: the feathers get a material of their own (chick B turns paler); chick A shares the kit's */
 export function chickModel(m: Models, seed: number, own: boolean): Chick {
   const { M } = m, { part, ball, box, cyl, cone, group, COL } = M;
-  const feather = own ? M.lp.faceted() : M.mat('solid');
-  const fur = (parts: any[]) => M.mesh(M.merge(parts), feather);
+  const feather = own ? M.lp.faceted({ smooth: true, roughness: 0.78 }) : M.mat('solid');
+  const fur = (parts: BufferGeometry[]) => M.mesh(M.merge(parts), feather);
   const soft = { jit: 0.005, seed, amount: 0.6, shade: 0.35 };
   const root = group();
 
@@ -40,32 +42,47 @@ export function chickModel(m: Models, seed: number, own: boolean): Chick {
     part(cone(0.026, 0.05, 5), COL.chick, { r: [0, 0, 1.0], p: [-0.078, 0.022, 0] }, { amount: 0.6, seed: seed + 3 }),
   ]));
   body.position.y = CHICK.bodyY;
-  const wings = [-1, 1].map((s) => {
+  const wing = (s: number): Group => {
     const w = group(fur([part(ball(0.045, 0), COL.chick, { s: [1.15, 0.6, 0.3], r: [0, 0, 0.3], p: [-0.022, -0.018, s * 0.012] }, { amount: 0.6, shade: 0.3, seed: seed + 5 })]));
     w.position.set(0.005, 0.014, s * 0.058);
     body.add(w);
     return w;
-  }) as [any, any];
+  };
+  const wings: Chick['wings'] = [wing(-1), wing(1)];
 
   // the head on its neck: eyes (open, or shut as short lines), the beak in two halves
-  const head = group(fur([part(ball(0.045, 1), COL.chick, { p: [0.01, 0.03, 0] }, { ...soft, seed: seed + 1 })]));
+  const head = group(fur([
+    part(ball(0.045, 1), COL.chick, { p: [0.01, 0.03, 0] }, { ...soft, seed: seed + 1 }),
+    part(ball(0.035, 1), COL.chick, { p: [-0.008, -0.003, 0], s: [0.94, 1.15, 0.86] }, soft),
+  ]));
   head.position.set(...CHICK.neck);
-  const eyes = M.solid([-1, 1].map((s) => part(ball(0.0068, 0), COL.ink, { p: [0.041, 0.043, s * 0.033] })), 'shiny', { cast: false });
+  const eyes = M.solid([-1, 1].map((s) => part(ball(0.0068, 0), COL.ink, { p: [0.041, 0, s * 0.033] })), 'shiny', { cast: false });
+  eyes.position.y = 0.043;
   const shut = M.solid([-1, 1].map((s) => part(box(0.015, 0.0032, 0.004), COL.ink, { p: [0.041, 0.041, s * 0.035], r: [0, s * 0.35, 0] })), 'solid', { cast: false });
   const beak = M.solid([part(cone(0.012, 0.03, 4), COL.beak, { r: [0, 0, -Math.PI / 2], p: [0.067, 0.027, 0] })], 'solid', { cast: false });
   const jaw = group(M.solid([part(cone(0.009, 0.024, 4), COL.beak, { r: [0, 0, -Math.PI / 2], p: [0.012, -0.004, 0] })], 'solid', { cast: false }));
   jaw.position.set(0.052, 0.024, 0);
   head.add(eyes, shut, beak, jaw);
 
-  // two thin legs with three toes each
-  const lp: any[] = [];
-  for (const s of [-1, 1]) {
-    lp.push(part(cyl(0.005, 0.005, 0.04, 4), COL.beak, { p: [0.005, 0.02, s * 0.026] }));
-    for (const a of [-0.5, 0, 0.5]) lp.push(part(box(0.024, 0.004, 0.005), COL.beak, { r: [0, a, 0], p: [0.016, 0.002, s * 0.026 + a * 0.008] }));
-  }
-  const legs = M.solid(lp, 'solid');
-  root.add(body, head, legs);
-  return { root, body, head, jaw, wings, legs, eyes, shut, feather };
+  const leg = M.solid([
+    part(cyl(0.005, 0.005, 0.045, 4), COL.beak, { p: [0.005, 0.0225, 0] }),
+    ...[-0.5, 0, 0.5].map(a => part(box(0.024, 0.004, 0.005), COL.beak, { r: [0, a, 0], p: [0.016, 0.002, -a * 0.014] })),
+  ], 'solid');
+  const legs: Chick['legs'] = [leg, leg.clone()];
+  legs[0].position.z = -0.026;
+  legs[1].position.z = 0.026;
+
+  // A soft contact shadow travels with the feet; walking needn't redraw the garden's two shadow maps.
+  const disc = new M.THREE.CircleGeometry(1, 20);
+  const rgba = new Float32Array(disc.attributes.position.count * 4).fill(1);
+  for (let i = 1; i < disc.attributes.position.count; i++) rgba[i * 4 + 3] = 0;
+  disc.setAttribute('color', new M.THREE.BufferAttribute(rgba, 4));
+  const shadow = new M.THREE.Mesh(disc, new M.THREE.MeshBasicMaterial({ color: '#503c29', vertexColors: true, transparent: true, depthWrite: false }));
+  shadow.visible = false;
+  shadow.rotation.x = -Math.PI / 2;
+  shadow.scale.set(0.11, 0.079, 1);
+  root.add(shadow, body, head, ...legs);
+  return { root, body, head, jaw, wings, legs, eyes, shut, feather, shadow };
 }
 
 /** a cage's frame and bedding (the frame's colour: green for cage 1, orange for cage 2) */

@@ -51,6 +51,61 @@ export function createLowPoly(THREE: any, K: any) {
     for (const [name, arr] of [['position', pos], ['color', col], ['normal', nor], ['aCen', cen]]) out.setAttribute(name, new THREE.Float32BufferAttribute(arr, 3));
     return out;
   }
+  // ---------------------------------------------------------------- realistic tools (the smooth counterparts of jitter and facet)
+  // vnoise(): smooth 3D value noise, 0..1, the same for the same place (so corners that share a position agree)
+  const _lat = (x, y, z) => K.hash(x * 1.31 + y * 57.7, y * 0.73 + z * 113.3, z * 1.91 + x * 29.9);
+  function vnoise(x, y, z) {
+    const ix = Math.floor(x), iy = Math.floor(y), iz = Math.floor(z);
+    let fx = x - ix, fy = y - iy, fz = z - iz;
+    fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy); fz = fz * fz * (3 - 2 * fz);
+    const l = (a, b, t) => a + (b - a) * t;
+    return l(l(l(_lat(ix, iy, iz), _lat(ix + 1, iy, iz), fx), l(_lat(ix, iy + 1, iz), _lat(ix + 1, iy + 1, iz), fx), fy),
+      l(l(_lat(ix, iy, iz + 1), _lat(ix + 1, iy, iz + 1), fx), l(_lat(ix, iy + 1, iz + 1), _lat(ix + 1, iy + 1, iz + 1), fx), fy), fz);
+  }
+  // lump(): jitter()'s counterpart for dense meshes. Instead of moving each corner on its own (which crumples a fine
+  // mesh), it pushes the surface in and out with broad, soft swellings about as large as the shape itself, plus a
+  // little finer unevenness: the irregularity of a grown or hand-made thing.
+  function lump(geo, amount, seed = 1) {
+    geo.computeBoundingSphere();
+    const p = geo.attributes.position, f = 1.3 / Math.max(geo.boundingSphere.radius, 1e-4), o = seed * 13.7, a = amount * 1.6;
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i), X = x * f + o, Y = y * f + o * 0.61, Z = z * f + o * 0.37;
+      const d = (k) => ((vnoise(X + k, Y + k * 1.7, Z + k * 2.3) - 0.5) * 2 + (vnoise(X * 3.1 + k, Y * 3.1 - k, Z * 3.1 + k * 0.5) - 0.5) * 0.7) * a;
+      p.setXYZ(i, x + d(0), y + d(19.3), z + d(41.9));
+    }
+    return geo;
+  }
+  // smooth(): facet()'s counterpart. The surface is shaded round: every corner gets the average normal of the
+  // triangles that meet there, except across an edge sharper than `crease` (radians), which stays an edge (the rim
+  // of a pot, the side of a box). paint(position, normal, index) gives the colour of a corner, so colour changes
+  // softly over the surface. Carries the same attributes as facet(), so the two can be merged into one mesh.
+  function smooth(src, paint, crease = 0.87) {
+    const g = src.index ? src.toNonIndexed() : src, p = g.attributes.position, tris = [], at = new Map(), cosC = Math.cos(crease);
+    const key = (v) => Math.round(v.x * 2e4) + ',' + Math.round(v.y * 2e4) + ',' + Math.round(v.z * 2e4);
+    for (let i = 0; i < p.count; i += 3) {
+      const a = new THREE.Vector3().fromBufferAttribute(p, i), b = new THREE.Vector3().fromBufferAttribute(p, i + 1), c = new THREE.Vector3().fromBufferAttribute(p, i + 2);
+      const fn = new THREE.Vector3().subVectors(b, a).cross(_m.subVectors(c, a));
+      if (fn.length() < 1e-9) continue;                       // a triangle that collapsed to a line: drop it
+      const t = { v: [a, b, c], k: [key(a), key(b), key(c)], fn, un: fn.clone().normalize() };
+      for (const k of t.k) { const l = at.get(k); if (l) l.push(t); else at.set(k, [t]); }
+      tris.push(t);
+    }
+    const pos = [], col = [], nor = [], cen = [];
+    tris.forEach((t, i) => {
+      _m.copy(t.v[0]).add(t.v[1]).add(t.v[2]).divideScalar(3);
+      const cx = _m.x, cy = _m.y, cz = _m.z;
+      for (let e = 0; e < 3; e++) {
+        _n.set(0, 0, 0);
+        for (const u of at.get(t.k[e])) if (u.un.dot(t.un) >= cosC) _n.add(u.fn);   // weighted by area
+        _n.normalize();
+        const v = t.v[e], k = paint(v, _n, i);
+        pos.push(v.x, v.y, v.z); col.push(k.r, k.g, k.b); nor.push(_n.x, _n.y, _n.z); cen.push(cx, cy, cz);
+      }
+    });
+    const out = new THREE.BufferGeometry();
+    for (const [name, arr] of [['position', pos], ['color', col], ['normal', nor], ['aCen', cen]]) out.setAttribute(name, new THREE.Float32BufferAttribute(arr, 3));
+    return out;
+  }
   // merge(): several faceted geometries into one (core three.js has no merge helper)
   function merge(list) {
     const out = new THREE.BufferGeometry();
@@ -98,12 +153,41 @@ export function createLowPoly(THREE: any, K: any) {
   //   unfold: true   triangles swing open on their hinges at their birth time (geometry from unfold()), with a small overshoot
   //   wave: 0.06     the surface heaves like water (amplitude in world units), so its facets keep catching the light
   //   tint: '...'    GLSL run per corner after the facet colour is set (vColor), for travelling flashes and the like
+  //   smooth: true   round shading from the geometry's own normals (geometry from smooth()) with a fine surface grain;
+  //                  grain: 0..n scales the grain, rim: 0..1 the soft light at grazing angles
   //   glow: 0.2      adds a share of the facet's own colour as light, for things that are bright in shadow (cloud, droplets)
   // All of them read one shared clock, so update(t) only has to set clock.value.
   const clock = { value: 0 };
   const WAVE = 'float seaWave(vec2 p, float t){ return sin(p.x * 1.25 + t * 1.35) * cos(p.y * 1.05 - t * 1.1) * 0.6 + sin(p.x * 2.7 - p.y * 2.2 + t * 2.3) * 0.4; }\n';
+  // surfaceDetail(): what a real surface has and a flat colour lacks, made in the shader from the place on the model
+  // (no texture files): a fine grain that mottles the colour, roughens the highlight unevenly and dents the surface
+  // a little, and a soft rim of scattered light at grazing angles (skin, leaves, clay). The grain fades out before
+  // it gets smaller than a pixel, so far things do not shimmer.
+  const GRAIN = `varying vec3 vRealPos;
+    float rHash(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+    float rNoise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+      return mix(mix(mix(rHash(i), rHash(i + vec3(1, 0, 0)), f.x), mix(rHash(i + vec3(0, 1, 0)), rHash(i + vec3(1, 1, 0)), f.x), f.y),
+                 mix(mix(rHash(i + vec3(0, 0, 1)), rHash(i + vec3(1, 0, 1)), f.x), mix(rHash(i + vec3(0, 1, 1)), rHash(i + vec3(1, 1, 1)), f.x), f.y), f.z); }\n`;
+  // settings.grain: false on a software renderer (stage-host.ts), which cannot afford the grain on every pixel
+  const settings = { grain: true };
+  function surfaceDetail(sh, grain, rim) {
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRealPos;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRealPos = position;');
+    let f = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + GRAIN);
+    f = f.replace('#include <color_fragment>', `#include <color_fragment>
+      vec3 rp = vRealPos * 210.0;
+      float rFade = (1.0 - smoothstep(0.3, 1.1, length(fwidth(rp)))) * ${grain.toFixed(3)};
+      float rGrain = rFade > 0.0 ? (rNoise(rp) - 0.5) * rFade : 0.0;
+      diffuseColor.rgb *= 1.0 + rGrain * 0.1;`);
+    f = f.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = clamp(roughnessFactor * (1.0 - rGrain * 0.4), 0.04, 1.0);');
+    f = f.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+      { vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx);
+        float det = dot(sx, r1), h = rGrain * 0.0006;
+        normal = normalize(abs(det) * normal - sign(det) * (dFdx(h) * r1 + dFdy(h) * r2)); }`);
+    if (rim) f = f.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 3.0) * ${rim.toFixed(3)};`);
+    sh.fragmentShader = f;
+  }
   function faceted(o = {}) {
-    const m = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: o.roughness == null ? 0.9 : o.roughness, metalness: 0, side: o.unfold ? THREE.DoubleSide : THREE.FrontSide });
+    const m = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: !o.smooth, roughness: o.roughness == null ? 0.9 : o.roughness, metalness: 0, side: o.unfold ? THREE.DoubleSide : THREE.FrontSide });
     const uniforms = Object.assign({ uTime: clock, uFold: { value: o.fold || 0.38 } }, o.uniforms || {});
     const patch = (sh, colour) => {
       Object.assign(sh.uniforms, uniforms);
@@ -121,12 +205,13 @@ export function createLowPoly(THREE: any, K: any) {
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + head).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + body);
       if (colour && o.tint) sh.vertexShader = sh.vertexShader.replace('#include <color_vertex>', '#include <color_vertex>\n' + o.tint);
     };
-    const id = JSON.stringify([o.wave, o.unfold, o.tint, o.head, o.glow]);
+    const id = JSON.stringify([o.wave, o.unfold, o.tint, o.head, o.glow, o.smooth, o.grain, o.rim]);
     m.onBeforeCompile = (sh) => {
       patch(sh, true);
+      if (o.smooth && settings.grain) surfaceDetail(sh, o.grain == null ? 1 : o.grain, o.rim == null ? 0.07 : o.rim);
       if (o.glow) sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * ${o.glow.toFixed(3)};`);   // lit from inside a little, like cloud or thin paper
     };
-    m.customProgramCacheKey = () => 'facet' + id;
+    m.customProgramCacheKey = () => 'facet' + id + (o.smooth && settings.grain ? 'g' : '');
     if (o.unfold || o.wave) {                                   // shadows have to follow the moving triangles too
       m.depth = new THREE.MeshDepthMaterial({ side: m.side });
       m.depth.onBeforeCompile = (sh) => patch(sh, false); m.depth.customProgramCacheKey = () => 'facetDepth' + id;
@@ -256,5 +341,5 @@ export function createLowPoly(THREE: any, K: any) {
     };
     return { group, pop, fold };
   }
-  return { PAL, tone, jitter, facet, merge, unfold, faceted, mesh, clock, scatter, triangulate, upward, surface, rockGeo, pineGeo, treeGeo, cloudGeo, dropGeo, boatGeo, flag };
+  return { PAL, settings, tone, jitter, facet, vnoise, lump, smooth, merge, unfold, faceted, mesh, clock, scatter, triangulate, upward, surface, rockGeo, pineGeo, treeGeo, cloudGeo, dropGeo, boatGeo, flag };
 }

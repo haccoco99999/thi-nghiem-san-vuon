@@ -180,6 +180,7 @@ export function createStageHost(o: HostOptions) {
   /** prev: the handles of the stage this one replaces (a rebuild after a resize, a lower tier or a lost context) */
   async function create(canvas = makeCanvas(), prev: any = null) {
     const K = kits!.K, THREE = kits!.THREE;
+    kits!.lp.settings.grain = !gpu?.software;
     const css = cssSize();
     aspect = css.w && css.h ? css.w / css.h : 16 / 9;
     rect = freeRect();

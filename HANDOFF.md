@@ -1,5 +1,23 @@
 # HANDOFF.md
 
+## AFTER DONE: rounder, more realistic models (owner's request, session 9, 30 Nov; branch feat/realistic-models)
+The lab models and the countryside are no longer flat-shaded cut paper: surfaces are shaded round and carry a fine grain.
+- src/lib/lowpoly.ts: `smooth()` (facet()'s counterpart: mean normals per corner, edges sharper than `crease` kept,
+  colour per corner), `lump()` (jitter()'s counterpart: broad soft swellings), `vnoise()`, and
+  `faceted({ smooth: true, grain, rim })`: round shading plus `surfaceDetail()` in the shader (grain in colour,
+  roughness and a slight bump, a soft rim light). `settings.grain` is false on a software renderer (stage-host.ts).
+- src/lib/models/kit.ts: `part()` uses lump + smooth with colour that drifts softly; the primitives are finer
+  (ball detail +1, cylinders x1.5, tubes 7 sides); every cached material is smooth; glass and ghost are no longer
+  flat-shaded. `createModelKit(kits, { distant: true })` (the countryside) keeps the callers' counts and sizes, so the
+  46 000-triangle budget and the props' reach hold.
+- src/lib/world/countryside.ts: ground and water take mean normals and colours (`soften`), water roughness 0.16.
+- The posters in static/poster were rendered again (`node tools/poster.mjs 48`).
+- Check: `PW_WORKERS=3 npm run verify` exit 0: svelte-check 0/0, Vitest 272, build, 6 base-path tests, 100
+  Playwright tests (46.9 min), Lighthouse budgets met. With the default worker count, exp2's two 1280x720 tests time
+  out waiting for a still frame after the stem magnifier: HEAD before this change fails the same way on this machine.
+- Not done: the look was checked by tests and for shader errors only; nobody has looked at the pictures yet. The
+  table (lab-table.ts), exp1's and exp3's own geometry and the raw `faceted()` users in exp2-4 are still flat-shaded.
+
 ## AFTER DONE: the Vietnamese countryside (đồng quê) around the lab (owner's requests, session 8, 30 Nov)
 The garden's backdrop (a round meadow with pines, round trees and rocks) is now a Vietnamese village and its rice
 fields, in the reference's low-poly style, all built in code (no assets). Asked for in four steps: the countryside

@@ -37,7 +37,8 @@ export function spotShot(n: number, dist = 7.5, height = 3.4): Shot {
 }
 
 export type View = { shot: Shot; at?: (t: number) => Shot; aspect?: number };
-export type Motion = 'none' | 'ambient' | 'active';
+/** unshadowed: foreground motion needs a fresh frame, but none of the shadow casters move. */
+export type Motion = 'none' | 'ambient' | 'active' | 'unshadowed';
 /** the flags' state: up (they pop up one after another from t0) or folded away (from t0); null leaves them alone */
 export type FlagMode = { up: boolean; t0: number } | null;
 const FLAG_STAGGER = 0.07, FLAG_POP = 1.2, FLAG_FOLD = 0.5, HOP = 0.5;
